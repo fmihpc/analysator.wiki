@@ -1,17 +1,115 @@
 Welcome to the vlsv-python-tools wiki!
 
+## Installation
+First make sure that you have the required dependencies:
+`ipython numpy scipy matplotlib mayavi2`
+
+Add the main directory of vlsv python tools to your PYTHONPATH variable.
+Example (Just change the /home/example/vlsv-python-tools and /home/example/.bashrc to your corresponding paths):
+`echo 'export PYTHONPATH=$PYTHONPATH:/home/example/vlsv-python-tools' >> /home/example/.bashrc`
+
 ## Usage notes
 
-First go to the vlsv-python-tools folder and import the pytools
+First import the pytools in python.
 ``` python
 import pytools as pt
 ```
-This is the (incomplete) list of interesting classes that one can use:
+
+This is the list of interesting classes that one can use:
 
 ### VlsvFile
 
-This class is used to read in a vlsv file. Usage:
+This class is used to read a vlsv file. Usage:
 ``` python
-f=pt.vlsvreader.VlsvFile("fullf.0000000.vlsv")
+f=pt.vlsvreader.VlsvFile(file_name="fullf.0000000.vlsv")
+```
+### MayaviGrid
+
+This class is used to plot the data in a vlsv file as a mayavi grid
+The following will bring up a new window and plot the grid in the vlsv file:
+``` python
+grid = pt.grid.MayaviGrid(vlsvReader=f, variable="rho", operator='pass', threaded=False)
 ```
 
+Once you have the window open you can use the picker tool in the right-upper corner and use various point-click tools for analyzing data.
+
+**Picker options:**
+
+`None`
+Does nothing upon clicking somewhere in the grid
+
+`Velocity_space`
+Plots the velocity space at a specific position upon clicking somewhere in the grid Note: If the vlsv file does not have the velocity space at the position where you are clicking, this will not work
+
+`Velocity_space_iso_surface`
+Plots the velocity space at a specific position upon clicking somewhere in the grid in iso-surface plotting style Note: If the vlsv file does not have the velocity space at the position where you are clicking, this will not work
+
+`Velocity_space_nearest_cellid`
+Plots the velocity space of the closest cell id to the picking point Note: If the vlsv file does not have velocity space saved at all, this will not work
+
+`Velocity_space_nearest_cellid_iso_surface`
+Plots the velocity space of the closest cell id to the picking point in iso-surface plotting style Note: If the vlsv file does not have velocity space saved at all, this will not work
+
+`Pitch_angle`
+Plots the pitch angle distribution at the clicking position Note: If the vlsv file does not have the velocity space at the position where you are clicking, this will not work
+
+
+`Cut_through`
+Is used to plot or save the cut-through between two clicking points. This option requires you to use the args section at top-left. 
+To use the args section to plot variables you must write for example:
+`plot rho B,x E,y`
+Upon clicking at two points a new window would open with a cut-through plot of rho, x-component of B and y-component of E
+Alternatively, you can save the cut-through to a variable in the MayaviGrid class by typing instead:
+`rho B,x E,y`
+and then going to the terminal and typing
+``` python
+cut_through_data = grid.cut_through
+print cut_through_data
+```
+
+### VariableInfo
+
+This class is used to hold variables with info (name, units) on them.
+``` python
+rho = f.read_variable_info(name='rho')
+rho.units='1/m^3'
+print rho
+print rho.units
+print rho.name
+print rho.data
+# Plot rho:
+import numpy as np
+length = len(rho.data)
+figure = pt.plot.plot_variables(np.arange(length)*5, rho)
+figure.show()
+```
+
+List of useful modules:
+
+### calculations
+
+Includes various tools for doing calculations 
+``` python
+pt.calculations.
+```
+
+### plot
+
+Includes a couple of quick plotting functions that support the VariableInfo class
+``` python
+pt.plot.
+```
+
+### grid
+
+Includes everything to do with plotting vlsv files with Mayavi
+``` python
+pt.grid.
+```
+
+### vlsvreader
+
+Includes everything to do with reading vlsv files (and writing in the future)
+``` python
+pt.vlsvreader.
+```
