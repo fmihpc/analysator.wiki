@@ -5,7 +5,7 @@ First make sure that you have the required dependencies:
 `ipython numpy scipy matplotlib mayavi2`
 
 Add the main directory of vlsv python tools to your PYTHONPATH variable.
-Example assuming vlsv-python-tools is in your home folder:
+Example assuming vlsv-python-tools folder is in your home folder:
 `echo 'export PYTHONPATH=$PYTHONPATH:${HOME}/vlsv-python-tools' >> /home/example/.bashrc`
 
 ## Usage notes
