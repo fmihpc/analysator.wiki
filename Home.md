@@ -17,12 +17,23 @@ import pytools as pt
 
 This is the list of interesting classes that one can use:
 
-### VlsvFile
+### VlsvReader
 
 This class is used to read a vlsv file. Usage:
 ``` python
-f=pt.vlsvreader.VlsvFile(file_name="fullf.0000000.vlsv")
+f=pt.vlsvfile.VlsvReader(file_name="fullf.0000000.vlsv")
+
+### VlsvWriter
+
+This class is used to write vlsv files. Usage:
+``` python
+vlsvReader=pt.vlsvfile.VlsvReader(file_name="fullf.0000000.vlsv")
+vlsvWriter=pt.vlsvfile.VlsvWriter(vlsvReader=vlsvReader, "new_file.vlsv")
+# Read in rho:
+rho = vlsvReader.read_variable('rho')
+vlsvWriter.write( data=rho, name="rho", tag="VARIABLE", mesh="SpatialGrid")
 ```
+
 ### MayaviGrid
 
 This class is used to plot the data in a vlsv file as a mayavi grid
@@ -107,9 +118,9 @@ Includes everything to do with plotting vlsv files with Mayavi
 pt.grid.
 ```
 
-### vlsvreader
+### vlsvfile
 
-Includes everything to do with reading vlsv files (and writing in the future)
+Includes everything to do with reading and writing vlsv files
 ``` python
-pt.vlsvreader.
+pt.vlsvfile.
 ```
