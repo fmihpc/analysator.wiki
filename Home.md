@@ -15,7 +15,7 @@ First import the pytools in python.
 import pytools as pt
 ```
 
-This is the list of interesting classes that one can use:
+## List of interesting classes
 
 ### VlsvReader
 
@@ -95,7 +95,7 @@ figure = pt.plot.plot_variables(np.arange(length)*5, rho)
 figure.show()
 ```
 
-List of useful modules:
+## List of useful modules:
 
 ### calculations
 
@@ -123,4 +123,20 @@ pt.grid.
 Includes everything to do with reading and writing vlsv files
 ``` python
 pt.vlsvfile.
+```
+
+
+## Examples
+
+### Plotting a cut-through from the command line
+``` python
+f=pt.vlsvfile.VlsvReader(file_name="trunk/distfunction.0000030.vlsv")
+cut=pt.calculations.cut_through(f,[-1e7,0,0],[3e7,0,0]);
+#read rho and B magnitude. cut[0] contains the cellids
+rho = f.read_variable("rho",cut[0].data)
+B = f.read_variable_info("B",cut[0].data,"magnitude")
+#plot as function of distance in cut[1]
+fig=pt.plot.plot_multiple_variables([cut[1],cut[1]],[rho,B])
+fig.show()
+
 ```
