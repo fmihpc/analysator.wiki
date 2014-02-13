@@ -8,6 +8,11 @@ Add the main directory of vlsv python tools to your PYTHONPATH variable.
 Example assuming vlsv-python-tools folder is in your home folder:
 `echo 'export PYTHONPATH=$PYTHONPATH:${HOME}/vlsv-python-tools' >> /home/example/.bashrc`
 
+## Sphinx documentation
+The python tools have an automatically-generated sphinx documentation at:
+http://ohannuks.github.io/
+Note: The website is currently not being automatically updated.
+
 ## Usage notes
 
 First import the pytools in python.
