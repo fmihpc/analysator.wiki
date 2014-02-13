@@ -11,7 +11,7 @@ Example assuming vlsv-python-tools folder is in your home folder:
 ## Sphinx documentation
 The python tools have an automatically-generated sphinx documentation at:
 
-http://ohannuks.github.io/
+http://ohannuks.github.io/sphinx_build/html/index.html
 Note: The website is currently not being automatically updated.
 
 ## Usage notes
