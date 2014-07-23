@@ -8,6 +8,17 @@ Add the main directory of vlsv python tools to your PYTHONPATH variable.
 Example assuming vlsv-python-tools folder is in your home folder:
 `echo 'export PYTHONPATH=$PYTHONPATH:${HOME}/vlsv-python-tools' >> /home/example/.bashrc`
 
+Make sure you have MayaVi installed and up-to-date:
+´sudo apt-get install mayavi2 #Installs dependencies´
+´mkdir $HOME/ETS´
+`mkdir $HOME/mayavi_install`
+`cd $HOME/ETS`
+`wget https://github.com/enthought/ets/raw/master/ets.py .`
+`export PYTHONPATH=$PYTHONPATH:$HOME/mayavi_install/lib/python2.7/site-packages`
+`echo "export PYTHONPATH=$PYTHONPATH:$HOME/mayavi_install/lib/python2.7/site-packages" >> $HOME/.bashrc`
+`python ets.py develop --prefix=$HOME/mayavi_install`
+More documentation on Mayavi2 installation here: http://docs.enthought.com/mayavi/mayavi/installation.html
+
 ## Sphinx documentation
 The python tools have an automatically-generated sphinx documentation at:
 
