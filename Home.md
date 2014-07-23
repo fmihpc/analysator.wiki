@@ -10,9 +10,9 @@ Example assuming vlsv-python-tools folder is in your home folder:
 
 Make sure you have MayaVi installed and up-to-date:
 
-´sudo apt-get install mayavi2 #Installs dependencies´
+`sudo apt-get install mayavi2 #Installs dependencies`
 
-´mkdir $HOME/ETS´
+`mkdir $HOME/ETS`
 
 `mkdir $HOME/mayavi_install`
 
