@@ -14,7 +14,7 @@ Make sure you have MayaVi installed and up-to-date:
 
 `mkdir $HOME/ETS`
 
-`mkdir $HOME/mayavi_install`
+`mkdir -p $HOME/mayavi_install/lib/python2.7/site-packages`
 
 `cd $HOME/ETS`
 
