@@ -24,6 +24,8 @@ Make sure you have MayaVi installed and up-to-date:
 
 `echo "export PYTHONPATH=$PYTHONPATH:$HOME/mayavi_install/lib/python2.7/site-packages" >> $HOME/.bashrc`
 
+`python ets.py clone`
+
 `python ets.py develop --prefix=$HOME/mayavi_install`
 
 `alias mayavi2=$HOME/mayavi_install/bin/mayavi2`
