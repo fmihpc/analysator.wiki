@@ -17,6 +17,8 @@ Make sure you have MayaVi installed and up-to-date:
 `export PYTHONPATH=$PYTHONPATH:$HOME/mayavi_install/lib/python2.7/site-packages`
 `echo "export PYTHONPATH=$PYTHONPATH:$HOME/mayavi_install/lib/python2.7/site-packages" >> $HOME/.bashrc`
 `python ets.py develop --prefix=$HOME/mayavi_install`
+`alias mayavi2=$HOME/mayavi_install/bin/mayavi2`
+`echo "alias mayavi2=$HOME/mayavi_install/bin/mayavi2" >> $HOME/.bashrc`
 More documentation on Mayavi2 installation here: http://docs.enthought.com/mayavi/mayavi/installation.html
 
 ## Sphinx documentation
