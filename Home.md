@@ -7,7 +7,7 @@ Here is a quick list of features one can do with python tools:
 * Write VLSV files
 * Plot the real space from VLSV files with mayavi
 * Plot the velocity space (both blocks and iso surface) from VLSV files by clicking in real space
-* Take cut-throughs from VLSV files (both in mayavi plots and from the terminal for calculations)
+* Take cut-throughs from VLSV files (both in mayavi plots and from the terminal for calculations) Note: Check the "Picker options" section.
 * Take pitch angle distributions (both in terminal from VLSV files and in Mayavi by clicking with the cursor)
 * Take gyrophase angle (both in terminal from VLSV files and in Mayavi by clicking with the cursor)
 * Take 3d slices (for making 2d or 3d fouriers, for example)
