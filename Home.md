@@ -14,7 +14,7 @@ Here is a quick list of features one can do with python tools:
 * Take time evolution of specified variables for specified cells
 * Plot variables with sub plots in a clean format
 * Take fourier transforms in time (This can be done via scipy or numpy library too)
-* Fit 1d polynomials to data (not used very much)
+* Fit 1d polynomials to data (Not used very much and this can be done via scipy)
 * Edit the code as you see fit and improve it (Python is easy)
 * Do python scripts and combine all of this
 
