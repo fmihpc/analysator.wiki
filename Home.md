@@ -12,9 +12,9 @@ Here is a quick list of features one can do with python tools:
 * Take gyrophase angle (both in terminal from VLSV files and in Mayavi by clicking with the cursor)
 * Take 3d slices (for making 2d or 3d fouriers, for example)
 * Take time evolution of specified variables for specified cells
-* Take fourier transforms in time
-* Fit 1d polynomials to data
 * Plot variables with sub plots in a clean format
+* Take fourier transforms in time (This can be done via scipy or numpy library too)
+* Fit 1d polynomials to data (not used very much)
 * Edit the code as you see fit and improve it (Python is easy)
 * Do python scripts and combine all of this
 
