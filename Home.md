@@ -13,6 +13,7 @@ Here is a quick list of features one can do with python tools:
 * Take 3d slices (for making 2d or 3d fouriers, for example)
 * Take time evolution of specified variables for specified cells
 * Plot variables with sub plots in a clean format
+* Edit the code as you see fit and improve it (Python is easy)
 * Do python scripts and combine all of this
 
 ## Installation
