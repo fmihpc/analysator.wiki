@@ -3,17 +3,17 @@ Welcome to the vlsv-python-tools wiki!
 ## Features
 
 Here is a quick list of features one can do with python tools:
-* -Read VLSV files and do calculations with the data
-* -Write VLSV files
-* -Plot the real space from VLSV files with mayavi
-* -Plot the velocity space (both blocks and iso surface) from VLSV files by clicking in real space
-* -Take cut-throughs from VLSV files (both in mayavi plots and from the terminal for calculations)
-* -Take pitch angle distributions (both in terminal from VLSV files and in Mayavi by clicking with the cursor)
-* -Take gyrophase angle (both in terminal from VLSV files and in Mayavi by clicking with the cursor)
-* -Take 3d slices (for making 2d or 3d fouriers, for example)
-* -Take time evolution of specified variables for specified cells
-* -Plot variables with sub plots in a clean format
-* -Do python scripts and combine all of this
+* Read VLSV files and do calculations with the data
+* Write VLSV files
+* Plot the real space from VLSV files with mayavi
+* Plot the velocity space (both blocks and iso surface) from VLSV files by clicking in real space
+* Take cut-throughs from VLSV files (both in mayavi plots and from the terminal for calculations)
+* Take pitch angle distributions (both in terminal from VLSV files and in Mayavi by clicking with the cursor)
+* Take gyrophase angle (both in terminal from VLSV files and in Mayavi by clicking with the cursor)
+* Take 3d slices (for making 2d or 3d fouriers, for example)
+* Take time evolution of specified variables for specified cells
+* Plot variables with sub plots in a clean format
+* Do python scripts and combine all of this
 
 ## Installation
 First make sure that you have the required dependencies:
