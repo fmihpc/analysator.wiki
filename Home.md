@@ -3,7 +3,6 @@
 ## User documentation
 * [[Installing Analysator]]
 * [[Plotting VLSV files|https://github.com/fmihpc/analysator/blob/master/Documentation/components/mayavi/mayavi_usage.pdf]]
-* [[Plotting grid|https://github.com/fmihpc/analysator/blob/master/Documentation/components/mayavi/mayavi_usage.pdf]]
 * [[Using particle pusher]]
 * [[Working in Taito]]
 
