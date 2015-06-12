@@ -1,13 +1,13 @@
 # Analysator 
 
+## Presentation/workshop 7.5.
+* [[Analysator presentation|https://github.com/fmihpc/analysator/blob/master/Documentation/presentations/analysator.pdf]]
+
 ## User documentation
 * [[Installing Analysator]]
 * [[Plotting VLSV files|https://github.com/fmihpc/analysator/blob/master/Documentation/components/mayavi/mayavi_usage.pdf]]
 * [[Using particle pusher]]
 * [[Working in Taito]]
-
-## Presentation 7.5.
-* [[Analysator presentation|https://github.com/fmihpc/analysator/blob/master/Documentation/presentations/analysator.pdf]]
 
 ## Features
 
