@@ -17,7 +17,7 @@
     export PYTHONPATH=$PYTHONPATH:$HOME/analysator
 
 
-# Test
+# Test installation
 
     ipython
     import pytools as pt
