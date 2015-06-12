@@ -22,7 +22,7 @@
     ipython
     import pytools as pt
 
-## Output of the test (optional)
+## (Optional) Output of the test
 
     otto@vlasiator-Latitude-E6420:~/analysator$ ipython
     Python 2.7.6 (default, Mar 22 2014, 22:59:56)
