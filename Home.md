@@ -27,52 +27,7 @@ Here is a quick list of features one can do with python tools:
 * Edit the code as you see fit and improve it (Python is easy)
 * Do python scripts and combine all of this
 
-## Installation
-First make sure that you have the required dependencies:
-`ipython numpy scipy matplotlib mayavi2`
 
-Add the main directory of vlsv python tools to your PYTHONPATH variable.
-Example assuming vlsv-python-tools folder is in your home folder:
-`echo 'export PYTHONPATH=$PYTHONPATH:${HOME}/vlsv-python-tools' >> /home/example/.bashrc`
-
-Make sure you have MayaVi installed and up-to-date:
-
-`sudo apt-get install mayavi2 #Installs dependencies`
-
-`mkdir $HOME/ETS`
-
-`mkdir -p $HOME/mayavi_install/lib/python2.7/site-packages`
-
-`cd $HOME/ETS`
-
-`wget https://github.com/enthought/ets/raw/master/ets.py .`
-
-`export PYTHONPATH=$PYTHONPATH:$HOME/mayavi_install/lib/python2.7/site-packages`
-
-`echo "export PYTHONPATH=$PYTHONPATH:$HOME/mayavi_install/lib/python2.7/site-packages" >> $HOME/.bashrc`
-
-`python ets.py clone`
-
-`python ets.py develop --prefix=$HOME/mayavi_install`
-
-`alias mayavi2=$HOME/mayavi_install/bin/mayavi2`
-
-`echo "alias mayavi2=$HOME/mayavi_install/bin/mayavi2" >> $HOME/.bashrc`
-
-More documentation on Mayavi2 installation here: http://docs.enthought.com/mayavi/mayavi/installation.html
-
-## Sphinx documentation
-The python tools have an automatically-generated sphinx documentation at:
-
-http://ohannuks.github.io/sphinx_build/html/index.html
-Note: The website is currently not being automatically updated.
-
-## Usage notes
-
-First import the pytools in python.
-``` python
-import pytools as pt
-```
 
 ## List of interesting classes
 
