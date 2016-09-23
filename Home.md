@@ -8,6 +8,7 @@
 * [[Plotting VLSV files|https://github.com/fmihpc/analysator/blob/master/Documentation/components/mayavi/mayavi_usage.pdf]]
 * [[Using particle pusher]]
 * [[Working in Taito]]
+* [[Using Analysator on compute nodes]]
 
 ## Features
 
