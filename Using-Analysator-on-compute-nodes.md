@@ -20,4 +20,4 @@ Request one node for 24 hours:
     export HOME_OLD=$HOME
     export HOME=$PBS_O_WORKDIR
     cd $HOME
-    aprun -n 1 python you_python_script.py
+    aprun -n 1 -d 20 python you_python_script.py
