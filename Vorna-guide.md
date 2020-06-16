@@ -1,0 +1,40 @@
+# Moving files from Allas to Vorna
+
+## Configuring the connection
+
+1) Add the following lines to your .bashrc on Vorna:
+```
+export PATH=$PATH:/proj/group/spacephysics/appl/rclone
+export PATH=$PATH:/proj/group/spacephysics/appl/allas-cli-utils
+alias allas-conf="source allas_conf -u <CSC username here>"
+```
+2) Reload your .bashrc with
+
+`source ~/.bashrc`
+
+3) Run `allas-conf`, enter your CSC password, and select project_2000506
+
+You should now have a connection to the correct Allas project container.
+
+## Moving files
+
+To see what files are available on Allas, go to https://pouta.csc.fi/dashboard/project/, login with your CSC username and set it to project_2000506 from the dropdown menu in the top right. Alternatively, you can use `rclone lsd allas:` to see the top-level directory and then navigate with increasingly specific `rclone lsd` commands.
+
+1) Example: Moving bulk file 2261 of run BFD to corresponding folder on Vorna
+
+`rclone copyto allas:vlasiator-2d-bfd/bulk/bulk.0002261.vlsv /wrk/group/spacephysics/vlasiator/2D/BFD/bulk/bulk.0002261.vlsv -P
+`
+
+where `-P` stands for "progress". Omit it if you want the transfer to be quiet.
+
+2) Example: Moving all bulk files of BFD to Vorna
+
+`rclone copy allas:vlasiator-2d-bfd/bulk/ /wrk/group/spacephysics/vlasiator/2D/BFD/bulk/ -P --checkers 16 --transfers 16`
+
+where `--checkers` and `--transfers` define how many simultaneous processes to use for checking files and transferring them, respectively. 16 works well if you are using 8 cores with 2 threads per core, for instance.
+
+Adding the parameter `--dry-run` lets you see what rclone would do without actually transferring or changing any files. Very useful when using filters or worrying about accidentally overwriting files.
+
+## Additional notes
+
+If you need a more specific subset of files transferred or need to use more advanced parameters, please consult the rclone documentation at https://rclone.org/docs/
