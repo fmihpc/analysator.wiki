@@ -1,4 +1,8 @@
 # Analysator 
+NOTE: This page is mostly outdated (last updated in 2016)
+
+## Using Analysator on Vorna
+ * [[Guide here]]
 
 ## Presentation/workshop 7.5.
 * [[Analysator presentation|https://github.com/fmihpc/analysator/blob/master/Documentation/presentations/analysator.pdf]]
