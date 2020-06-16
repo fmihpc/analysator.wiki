@@ -38,3 +38,20 @@ Adding the parameter `--dry-run` lets you see what rclone would do without actua
 ## Additional notes
 
 If you need a more specific subset of files transferred or need to use more advanced parameters, please consult the rclone documentation at https://rclone.org/docs/
+
+# Starting an interactive session
+
+1) Run
+
+`srun -c 1 -p short -t 01:00:00 --pty bash`
+
+Slurm will then put you in a queue for the requested resources. Eventually you will be allocated the requested resources, after which you should have a 1-core allocation on the "short" partition for 1 hour. Your bash prompt should change so that it now shows the specific node you are on. For instance,
+
+`jesuni@turso:~$`
+
+changes to
+
+`jesuni@vorna-340:~$`
+
+If you also need a specific amount of memory, let's say 1GB, you can add `--mem-per-cpu=1000` to the parameters before `--pty`. You can also change the other parameters to suit your needs.
+
