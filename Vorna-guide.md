@@ -1,11 +1,23 @@
 # Moving files from Allas to Vorna
 
+## Installing the tools
+Replace `<username>` with your username in the following and run the commands.
+```
+module load Python
+mkdir /proj/<username>/.local
+export PYTHONUSERBASE=/proj/<username>/.local
+export PYTHONPATH=$PYTHONPATH:/proj/<username>/.local
+pip3.7 install python-openstackclient --cache-dir /proj/<username>/.cache --user
+pip3.7 install python-swiftclient --cache-dir /proj/<username>/.cache --user
+```
+
 ## Configuring the connection
 
-1) Add the following lines to your .bashrc on Vorna:
+1) Add the following lines to your .bashrc on Vorna (replacing `username` with your user name):
 ```
 export PATH=$PATH:/proj/group/spacephysics/appl/rclone
 export PATH=$PATH:/proj/group/spacephysics/appl/allas-cli-utils
+export PATH=$PATH:/proj/<username>/.local/bin
 alias allas-conf="source allas_conf -u <CSC username here>"
 ```
 2) Reload your .bashrc with
