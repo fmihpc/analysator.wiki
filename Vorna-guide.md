@@ -30,7 +30,7 @@ You should now have a connection to the correct Allas project container.
 
 ## Moving files
 
-To see what files are available on Allas, go to https://pouta.csc.fi/dashboard/project/, login with your CSC username and set it to project_2000506 from the dropdown menu in the top right. Alternatively, you can use `rclone lsd allas:` to see the top-level directory and then navigate with increasingly specific `rclone lsd` commands.
+To see what files are available on Allas, go to https://pouta.csc.fi/dashboard/project/, login with your CSC username and set it to project_2000506 from the dropdown menu in the top left. Alternatively, you can use `rclone lsd allas:` to see the top-level directory and then navigate with increasingly specific `rclone lsd` commands.
 
 1) Example: Moving bulk file 2261 of run BFD to corresponding folder on Vorna
 
