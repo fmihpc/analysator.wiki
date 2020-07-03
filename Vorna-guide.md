@@ -69,8 +69,11 @@ If you also need a specific amount of memory, let's say 1GB, you can add `--mem-
 
 # Vorna and Latex
 
-Vorna latex installation has some remaining issues. Jonas has a functional texlive installation for this. Analysator/Matplotlib works with latex with these environment settings:
+Vorna latex installation has some remaining issues. Jonas has a functional texlive installation for this. Analysator/Matplotlib (probably!) works with latex with these environment settings:
+
 ```
 export PATH=/proj/jesuni/projappl/tex-basic/texlive/2020/bin/x86_64-linux:$PATH
 module load matplotlib
 ```
+
+You might need to add ```module load Perl``` before ```module load matplotlib``` for some cases(?).
