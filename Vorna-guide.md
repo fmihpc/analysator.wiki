@@ -67,3 +67,10 @@ changes to
 
 If you also need a specific amount of memory, let's say 1GB, you can add `--mem-per-cpu=1000` to the parameters before `--pty`. You can also change the other parameters to suit your needs.
 
+# Vorna and Latex
+
+Vorna latex installation has some remaining issues. Jonas has a functional texlive installation for this. Analysator/Matplotlib works with latex with these environment settings:
+```
+export PATH=/proj/jesuni/projappl/tex-basic/texlive/2020/bin/x86_64-linux:$PATH
+module load matplotlib
+```
