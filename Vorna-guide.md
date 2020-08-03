@@ -47,6 +47,16 @@ where `--checkers` and `--transfers` define how many simultaneous processes to u
 
 Adding the parameter `--dry-run` lets you see what rclone would do without actually transferring or changing any files. Very useful when using filters or worrying about accidentally overwriting files.
 
+## Using Datacloud instead of Allas
+
+Some Vlasiator bulk files are only available on Datacloud currently. Configuring a Datacloud connection is slightly different from Allas. Firstly, to see what the folder structure is like on Datacloud and to find the files you need, go to https://datacloud.helsinki.fi, log in with your UH credentials, and go to the shared folder named `spacephysics`. Then, to configure the connection (assuming you have rclone installed):
+
+1) Run `rclone config`. Assuming you already set up a connection to Allas, you should see "Allas" as one of the existing configurations. If you also have a configuration called "Datacloud", your configuration is already set up, and you can jump ahead to step 3 of this guide.
+
+2) If the Datacloud configuration is not already set up, please follow the steps in the "Setting up rclone" section of the following guide https://wiki.helsinki.fi/pages/viewpage.action?spaceKey=Tutkimusdata&title=Uploading+large+data+sets+to+Datacloud+via+WebDAV
+
+3) Done. You can now start transferring files in the way described in the "Moving Files" section of the Allas guide. Just make sure to point `rclone copy` or `copyto` at `datacloud` and its subdirectories instead of `allas`.
+
 ## Additional notes
 
 If you need a more specific subset of files transferred or need to use more advanced parameters, please consult the rclone documentation at https://rclone.org/docs/
