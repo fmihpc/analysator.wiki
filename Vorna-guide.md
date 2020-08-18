@@ -57,6 +57,20 @@ Some Vlasiator bulk files are only available on Datacloud currently. Configuring
 
 3) Done. You can now start transferring files in the way described in the "Moving Files" section of the Allas guide. Just make sure to point `rclone copy` or `copyto` at `datacloud` and its subdirectories instead of `allas`.
 
+## Moving Files from Taito/Puhti/Mahti(?) to Allas
+
+The Allas tools should be available as a module on all of these services, so to get access simply run
+```
+module load allas
+allas-conf project_2000506
+```
+and enter your CSC password. Then, to transfer a directory from the server you're using to Allas, for instance subdirectory `AFC/visualizations` from Taito/Datamangler to Allas, run the following:
+```
+rclone copy /proj/vlasov/2D/AFC/visualizations/ allas:vlasiator-2d-afc/visualizations/ -P --checkers 16 --transfers 16
+```
+
+For more detailed instructions and options, see the Moving files section of this guide.
+
 ## Additional notes
 
 If you need a more specific subset of files transferred or need to use more advanced parameters, please consult the rclone documentation at https://rclone.org/docs/
