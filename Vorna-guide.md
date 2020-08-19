@@ -90,6 +90,38 @@ rclone copy /proj/vlasov/2D/AFC/production_halfres/ allas:vlasiator-2d-afc/produ
 
 3) After the transfer is done, you can delete `include_file.txt` from your home directory. Note: If you don't delete it, the next time you run step 1, the text will be appended to the old file.
 
+## Transferring very large files to Allas
+
+Allas has a maximum file size of 5GB, but because Allas has server-side auto-chunking - meaning that files that exceed this limit are automatically split into 5GB chunks when uploaded to Allas - you don't normally have to worry about this. However, if you're uploading a very large file, say a restart file whose size is measured in TB, transferring this file will take a very long time because parallel transfers can't be used.
+
+Thus you may want to manually split the file into smaller chunks before uploading to Allas.
+
+Example: Transferring the run AFC file `restart.0000578.2019-04-19_02-03-29.vlsv` from Taito to Allas in 4GB chunks.
+
+1) Make a new directory (call it whatever you want) to hold the chunks:
+```
+mkdir /proj/vlasov/2D/AFC/production_halfres/restart_afc578_chunks
+```
+
+2) Split the file with the following command:
+```
+split --verbose -d -b 4G -a 4 /proj/vlasov/2D/AFC/production_halfres/restart.0000578.2019-04-19_02-03-29.vlsv /proj/vlasov/2D/AFC/production_halfres/restart_afc578_chunks/restart.0000578.2019-04-19_02-03-29.vlsv_
+```
+This will create a sequence of files of format `restart.0000578.2019-04-19_02-03-29.vlsv_<4 digit number starting from 0000 here>` to the directory you created earlier. The suffix consists of 4 (due to flag `-a 4`) decimal numbers (due to flag `-d`), and the flag `-b 4G` specifies a chunk size of 4GB. `--verbose` lets you follow the progress of the splitting process.
+
+3) When the splitting is done, you can move on to transferring the chunks to Allas:
+```
+rclone copy /proj/vlasov/2D/AFC/production_halfres/restart_afc578_chunks/ allas:vlasiator-2d-afc/production_halfres/restart_afc578_chunks/ -P --checkers 16 --transfers 16
+```
+
+To download the chunks somewhere else, for instance Vorna, follow the "Moving Files" section of this guide (don't forget to configure the Allas connection first) and download the `restart_afc578_chunks/` directory. Then, navigate to `restart_afc578_chunks/` and run the following command:
+```
+cat restart.0000578.2019-04-19_02-03-29.vlsv_{0000..9999} > restart.0000578.2019-04-19_02-03-29.vlsv
+```
+(Note: Ending the range at 9999 ensures that all chunks are concatenated to the output file. You can of course replace it with the suffix of the last file if you want. For instance, if you have 400 files, you can use `{0000..0399}` instead.)
+
+The restart file should now work properly.
+
 ## Additional notes
 
 If you need a more specific subset of files transferred or need to use more advanced parameters, please consult the rclone documentation at https://rclone.org/docs/
