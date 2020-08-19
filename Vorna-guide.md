@@ -85,7 +85,7 @@ done
 
 2) Perform the transfer, with the additional flag `--include-from ~/include_file.txt`:
 ```
-rclone copy /proj/vlasov/2D/AFC/visualizations/ allas:vlasiator-2d-afc/visualizations/ -P --checkers 16 --transfers 16 --include-from ~/include_file.txt
+rclone copy /proj/vlasov/2D/AFC/production_halfres/ allas:vlasiator-2d-afc/production_halfres/ -P --checkers 16 --transfers 16 --include-from ~/include_file.txt
 ```
 
 3) After the transfer is done, you can delete `include_file.txt` from your home directory. Note: If you don't delete it, the next time you run step 1, the text will be appended to the old file.
