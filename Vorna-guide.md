@@ -71,6 +71,25 @@ rclone copy /proj/vlasov/2D/AFC/visualizations/ allas:vlasiator-2d-afc/visualiza
 
 For more detailed instructions and options, see the Moving files section of this guide.
 
+## Moving a range of bulk files
+
+Example: Moving bulk files 500 to 1078 of AFC from Taito to Allas.
+
+1) First you need to create a list of files to include. Run
+```
+for n in 0500..1078
+do
+  echo "bulk.000$n.vlsv" >> ~/include_file.txt
+done
+```
+
+2) Perform the transfer, with the additional flag `--include-from ~/include_file.txt`:
+```
+rclone copy /proj/vlasov/2D/AFC/visualizations/ allas:vlasiator-2d-afc/visualizations/ -P --checkers 16 --transfers 16 --include-from ~/include_file.txt
+```
+
+3) After the transfer is done, you can delete `include_file.txt` from your home directory. Note: If you don't delete it, the next time you run step 1, the text will be appended to the old file.
+
 ## Additional notes
 
 If you need a more specific subset of files transferred or need to use more advanced parameters, please consult the rclone documentation at https://rclone.org/docs/
