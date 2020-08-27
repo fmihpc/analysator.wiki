@@ -1,12 +1,12 @@
-# Moving files from Allas to Vorna
-
-## Accessing Vorna
+# Accessing Vorna
 The server is at `turso.cs.helsinki.fi`, which is visible from e.g. `login.physics.helsinki.fi`. On your local (linux) computer you can add the following in your `~/.ssh/config` file
 ```
 Host turso.cs.helsinki.fi 
   ProxyJump <username>@melkinkari.cs.helsinki.fi
 ```
 Replace <username> with your UH user name. With the 2 lines above you can then access turso directly from your computer.
+
+# Moving files from Allas to Vorna
 
 ## Installing the tools
 Replace `<username>` with your username in the following and run the commands.
