@@ -1,6 +1,6 @@
 # Moving files from Allas to Vorna
 
-## Acessing Vorna
+## Accessing Vorna
 The server is at `turso.cs.helsinki.fi`, which is visible from e.g. `login.physics.helsinki.fi`. On your local (linux) computer you can add the following in your `~/.ssh/config` file
 ```
 Host turso.cs.helsinki.fi 
