@@ -85,7 +85,7 @@ Example: Moving bulk files 500 to 1078 of AFC from Taito to Allas.
 
 1) First you need to create a list of files to include. Run
 ```
-for n in 0500..1078
+for n in {0500..1078}
 do
   echo "bulk.000$n.vlsv" >> ~/include_file.txt
 done
