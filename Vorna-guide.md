@@ -9,23 +9,22 @@ Replace <username> with your UH user name. With the 2 lines above you can then a
 # Moving files from Allas to Vorna
 
 ## Installing the tools
-Replace `<username>` with your username in the following and run the commands.
 ```
 module load Python
-mkdir /proj/<username>/.local
-export PYTHONUSERBASE=/proj/<username>/.local
-export PYTHONPATH=$PYTHONPATH:/proj/<username>/.local
-pip3.7 install python-openstackclient --cache-dir /proj/<username>/.cache --user
-pip3.7 install python-swiftclient --cache-dir /proj/<username>/.cache --user
+mkdir /proj/$USER/.local
+export PYTHONUSERBASE=/proj/$USER/.local
+export PYTHONPATH=$PYTHONPATH:/proj/$USER/.local
+pip3.7 install python-openstackclient --cache-dir /proj/$USER/.cache --user
+pip3.7 install python-swiftclient --cache-dir /proj/$USER/.cache --user
 ```
 
 ## Configuring the connection
 
-1) Add the following lines to your .bashrc on Vorna (replacing `username` with your user name):
+1) Add the following lines to your .bashrc on Vorna (replace your CSC username in the last one):
 ```
 export PATH=$PATH:/proj/group/spacephysics/appl/rclone
 export PATH=$PATH:/proj/group/spacephysics/appl/allas-cli-utils
-export PATH=$PATH:/proj/<username>/.local/bin
+export PATH=$PATH:/proj/$USER/.local/bin
 alias allas-conf="source allas_conf -u <CSC username here>"
 ```
 2) Reload your .bashrc with
