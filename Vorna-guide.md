@@ -22,6 +22,8 @@ pip3.7 install python-swiftclient --cache-dir /proj/$USER/.cache --user
 
 1) Add the following lines to your .bashrc on Vorna (replace your CSC username in the last one):
 ```
+module load Python/3.7.2-GCCcore-8.2.0
+
 export PATH=$PATH:/proj/group/spacephysics/appl/rclone
 export PATH=$PATH:/proj/group/spacephysics/appl/allas-cli-utils
 export PATH=$PATH:/proj/$USER/.local/bin
