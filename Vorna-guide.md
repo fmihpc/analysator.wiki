@@ -10,7 +10,7 @@ Replace <username> with your UH user name. With the 2 lines above you can then a
 
 ## Installing the tools
 ```
-module load Python
+module load Python/3.7.2-GCCcore-8.2.0
 mkdir /proj/$USER/.local
 export PYTHONUSERBASE=/proj/$USER/.local
 export PYTHONPATH=$PYTHONPATH:/proj/$USER/.local
