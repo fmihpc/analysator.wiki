@@ -20,7 +20,7 @@ pip3.7 install python-swiftclient --cache-dir /proj/$USER/.cache --user
 
 ## Configuring the connection
 
-1) Add the following lines to your .bashrc on Vorna (replace your CSC username in the last one):
+1) Add the following lines to your `~/.bashrc` file on Vorna (replace your CSC username in the last one):
 ```
 module load Python/3.7.2-GCCcore-8.2.0
 
