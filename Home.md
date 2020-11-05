@@ -13,6 +13,7 @@ NOTE: This page is mostly outdated (last updated in 2016)
 * [[Using particle pusher]]
 * [[Working in Taito]]
 * [[Using Analysator on compute nodes]]
+* [[Hawk guide]]
 
 ## Features
 
