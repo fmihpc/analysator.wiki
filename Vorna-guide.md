@@ -1,3 +1,20 @@
+# Important Notice 09/11/2020
+The Vorna admins have disabled running user-installed/module-installed binaries on the Vorna login node, so the steps in this guide will not work currently. But doing it on the Ukko2 machine instead of Vorna should work just as well, because they share their home, proj and wrk directories. So instead of the 1st step of the guide immediately below this section, do:
+
+The server is at `ukko2.cs.helsinki.fi`, which is visible from e.g. `login.physics.helsinki.fi`. On your local (linux) computer you can add the following in your `~/.ssh/config` file
+```
+Host ukko2.cs.helsinki.fi 
+  ProxyJump <username>@melkinkari.cs.helsinki.fi
+```
+Replace <username> with your UH user name. With the 2 lines above you can then access ukko2 directly from your computer.
+
+Submitting batch jobs on Vorna works mostly normally, and if you need to run your own python installation on Vorna you can open an interactive session with
+```
+srun --pty bash
+```
+
+Note that this interactive session probably does not have internet access.
+
 # Accessing Vorna
 The server is at `turso.cs.helsinki.fi`, which is visible from e.g. `login.physics.helsinki.fi`. On your local (linux) computer you can add the following in your `~/.ssh/config` file
 ```
