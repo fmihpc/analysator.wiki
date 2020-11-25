@@ -95,7 +95,7 @@ Alternatively, you can save the cut-through to a variable in the MayaviGrid clas
 and then going to the terminal and typing
 ``` python
 cut_through_data = grid.cut_through
-print cut_through_data
+print(cut_through_data)
 ```
 
 ### VariableInfo
@@ -104,10 +104,10 @@ This class is used to hold variables with info (name, units) on them.
 ``` python
 rho = f.read_variable_info(name='rho')
 rho.units='1/m^3'
-print rho
-print rho.units
-print rho.name
-print rho.data
+print(rho)
+print(rho.units)
+print(rho.name)
+print(rho.data)
 # Plot rho:
 import numpy as np
 length = len(rho.data)
