@@ -1,47 +1,59 @@
 # Get Analysator
 
-    Downloading a copy of the analysator toolset may be as simple as:
-    `cd $HOME`
-    `git clone git@github.com:fmihpc/analysator.git analysator`
+Downloading a copy of the analysator toolset may be as simple as:
 
-    On certain computers, the target needs to be somewhere else (e.g. [[Vorna guide]])
+    cd $HOME
+    git clone git@github.com:fmihpc/analysator.git analysator
+
+On certain computers, the target needs to be somewhere else (e.g. [[Vorna guide]])
 
 # Install dependencies
 
-## Ubuntu 14.04
+Analysator should work mostly equally well on both Python 2.7 and Python 3.x.
 
-    Analysator only requires a small selection of python libraries, namely matplotlib and numpy. Some legacy code paths also use MayaVi2 but those are no longer updated or supported.
+Analysator only requires a small selection of python libraries, namely matplotlib and numpy. On modern systems, these should be pre-installed. Some legacy sections of Analysator also use MayaVi2 but those are no longer updated or supported.
     `sudo apt-get install -y python-matplotlib python-numpy ipython`
 
-    iPython is recommended for debugging and ease of use.
+iPython is recommended for debugging and ease of use.
     `sudo apt-get install -y ipython`
 
+A TeX Live installation (or similar) is recommended for formatting of plotting text. If one is not available on the target system, output can be forced to use TeX-like markup supported directly by matplotlib. This is achieved by setting the system variable `export PTNOLATEX=1` and to make the setting permanent `echo "export PTNOLATEX=1" >> ~/.bashrc`
+
+# (Optional) deactivate X-windowing
+
+On systems without an x-windowing system (or if using it is prohibitively slow due to e.g. network weather), Analysator can be set to ignore X-windowing and use a non-interactive frontend by setting the system variable `export PTNOINTERACTIVE=1` and to make the setting permanent `echo "export PTNOINTERACTIVE=1" >> ~/.bashrc`.
+
+If necessary, the matplotlib frontend can be declared manually with, for example, `export PTBACKEND=Qt5Agg`
 
 # Set pythonpath
 
-    `echo "export PYTHONPATH=$PYTHONPATH:$HOME/analysator" >> ~/.bashrc`
-    `export PYTHONPATH=$PYTHONPATH:$HOME/analysator`
+    echo "export PYTHONPATH=$PYTHONPATH:$HOME/analysator" >> ~/.bashrc
+    export PYTHONPATH=$PYTHONPATH:$HOME/analysator
+
+# (Optional) Set image output directory
+
+The default directory for image file output for some Analysator plotting tools is `$HOME/Plots`. This setting can be altered by setting the system variable `export PTOUTPUTDIR=/target/directory/`. This is required on e.g. Vorna.
 
 # Test installation
 
-    `ipython`
-    `import pytools as pt`
+    ipython
+    import pytools as pt
 
 ## (Optional) Output of the test
 
-`markusb@dx7-flafo-01:~$ ipython`
-`Python 2.7.17 (default, Sep 30 2020, 13:38:04) `
-`Type "copyright", "credits" or "license" for more information.`
-
-`IPython 5.5.0 -- An enhanced Interactive Python.`
-`?         -> Introduction and overview of IPython's features.`
-`%quickref -> Quick reference.`
-`help      -> Python's own help system.`
-`object?   -> Details about 'object', use 'object??' for extra details.`
-
-`In [1]: import pytools as pt`
-`Using LaTeX formatting`
-`Using matplotlib version 2.1.1`
-
-`In [2]: `
+    markusb@dx7-flafo-01:~$ ipython
+    Python 2.7.17 (default, Sep 30 2020, 13:38:04) 
+    Type "copyright", "credits" or "license" for more information.
+    
+    IPython 5.5.0 -- An enhanced Interactive Python.
+    ?         -> Introduction and overview of IPython's features.
+    %quickref -> Quick reference.
+    help      -> Python's own help system.
+    object?   -> Details about 'object', use 'object??' for extra details.
+    
+    In [1]: import pytools as pt
+    Using LaTeX formatting
+    Using matplotlib version 2.1.1
+    
+    In [2]:
 
