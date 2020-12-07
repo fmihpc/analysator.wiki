@@ -1,8 +1,17 @@
 # Analysator 
-NOTE: This page is mostly outdated (last updated in 2016)
+NOTE: This page is mostly outdated (last updated in 2016). A re-write is in progress.
 
 ## Using Analysator on Vorna
  * [[Vorna guide]]
+
+
+## New user documentation
+ * [[Installation]]
+ * [[Reading data]]
+ * [[Pre-made plotting routines]]
+ * [[Plotting helper routines]]
+ * [[Scripting]]
+ * [[In-depth information]]
 
 ## Presentation/workshop 7.5.
 * [[Analysator presentation|https://github.com/fmihpc/analysator/blob/master/Documentation/presentations/analysator.pdf]]
