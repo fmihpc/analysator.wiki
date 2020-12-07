@@ -5,13 +5,13 @@ Downloading a copy of the analysator toolset may be as simple as:
     cd $HOME
     git clone git@github.com:fmihpc/analysator.git analysator
 
-On certain computers, the target needs to be somewhere else (e.g. [[Vorna guide]])
+On certain computers, the directory this is done in needs to be different (e.g. [[Vorna guide]])
 
 # Install dependencies
 
 Analysator should work mostly equally well on both Python 2.7 and Python 3.x.
 
-Analysator only requires a small selection of python libraries, namely matplotlib and numpy. On modern systems, these should be pre-installed. Some legacy sections of Analysator also use MayaVi2 but those are no longer updated or supported.
+Analysator only requires a small selection of python libraries, namely matplotlib and numpy. On modern systems, these should be pre-installed. Some legacy sections of Analysator also use MayaVi2 but those are no longer updated or supported. If necessary, matplotlib and numpy can be installed with 
     `sudo apt-get install -y python-matplotlib python-numpy ipython`
 
 iPython is recommended for debugging and ease of use.
@@ -34,12 +34,12 @@ If necessary, the matplotlib frontend can be declared manually with, for example
 
 The default directory for image file output for some Analysator plotting tools is `$HOME/Plots`. This setting can be altered by setting the system variable `export PTOUTPUTDIR=/target/directory/`. This is required on e.g. Vorna.
 
-# Test installation
+# Test the installation
 
     ipython
     import pytools as pt
 
-## (Optional) Output of the test
+## Sample output of the test
 
     markusb@dx7-flafo-01:~$ ipython
     Python 2.7.17 (default, Sep 30 2020, 13:38:04) 
