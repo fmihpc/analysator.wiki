@@ -13,7 +13,7 @@ NOTE: This page is mostly outdated (last updated in 2016). A re-write is in prog
  * [[Scripting]]
  * [[In-depth information]]
 
-## Presentation/workshop 7.5.
+## Presentation/workshop 7.5.2015
 * [[Analysator presentation|https://github.com/fmihpc/analysator/blob/master/Documentation/presentations/analysator.pdf]]
 
 ## User documentation
