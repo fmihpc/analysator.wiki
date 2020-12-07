@@ -32,7 +32,7 @@ If necessary, the matplotlib frontend can be declared manually with, for example
 
 # (Optional) Set image output directory
 
-The default directory for image file output for some Analysator plotting tools is `$HOME/Plots`. This setting can be altered by setting the system variable `export PTOUTPUTDIR=/target/directory/`. This is required on e.g. Vorna.
+The default directory for image file output for some Analysator plotting tools is `$HOME/Plots`. This setting can be altered by setting the system variable `export PTOUTPUTDIR=/target/directory/`. This is required on e.g. Vorna and if using compute nodes which do not have access to the user home directory.
 
 # Test the installation
 
