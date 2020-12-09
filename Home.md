@@ -1,5 +1,5 @@
 # Analysator 
-NOTE: This page is mostly outdated (last updated in 2016). A re-write is in progress.
+NOTE: This page is in progress. Old archived instructions are linked at the bottom of the page.
 
 ## Using Analysator on Vorna
  * [[Vorna guide]]
