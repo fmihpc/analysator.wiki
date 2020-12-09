@@ -16,5 +16,6 @@ NOTE: This page is mostly outdated (last updated in 2016). A re-write is in prog
  * [[Scripting]]
  * [[In-depth information]]
 
-## Archived old instructions
-  [[here]]
+## Old instructions
+ * [[Archived old instructions]]
+ May contain outdated information
