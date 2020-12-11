@@ -8,6 +8,9 @@ DT = 0.5 # time step
 ```
 These can be edited by calling e.g. `pt.plot.plot_helpers.DT=1.0`
 
+## Basic usage:
+The simplest method of using these helpers is to use call `pt.plot.plot_colormap()` with the keyword `expression=pt.plot.plot_helpers.expr_J`
+
 ### Numerical helper functions:
 ```
 def numjacobian(inputarray):
