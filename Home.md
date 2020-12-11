@@ -10,7 +10,7 @@ NOTE: This page is in progress. Old archived instructions are linked at the bott
 ## New user documentation
  * [[Installation]]
  * [[Reading data]]
-
+ * [[Supported variables and data reducers]]
  * [[Pre-made plotting routines]]
  * [[Plotting helper routines]]
  * [[Scripting]]
