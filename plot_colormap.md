@@ -56,7 +56,7 @@ plot_colormap(filename="/home/ad/ukko2-wrk/group/spacephysics/vlasiator/2D/BCQ/b
 
 ### External and expression functionality
 
-Plot_colormap allows calling `external` or `expression` functions for extended manipulation of variables and the plot window. Expressions are used to perform calculations (derivatives, subtractions, etc) on input data. External functions are used to draw on top of the plot window. Examples are available in the file `examples/generate_panel.py`.
+Plot_colormap allows calling `external` or `expression` functions for extended manipulation of variables and the plot window. Expressions are used to perform calculations (derivatives, subtractions, etc) on input data. External functions are used to draw on top of the plot window. Examples are available in the file `examples/generate_panel.py` and in `pyPlot/plot_helpers.py` with helper functions described in [[Plotting helper routines]]
 
 ```
 :kword external:    Optional function to use for external plotting of e.g. contours. The function
