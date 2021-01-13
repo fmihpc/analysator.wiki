@@ -9,7 +9,16 @@ DT = 0.5 # time step
 These can be edited by calling e.g. `pt.plot.plot_helpers.DT=1.0`
 
 ## Basic usage:
-The simplest method of using these helpers is to use call `pt.plot.plot_colormap()` with the keyword `expression=pt.plot.plot_helpers.expr_J`
+The simplest method of using these helpers is, for example, to use call `pt.plot.plot_colormap()` with the keyword `expression=pt.plot.plot_helpers.expr_J`
+
+## Selecting variables to be used by the function:
+Functions can be given variables read from the vlsv files for use in computation of derived variables and physical quantities. The variables used by the function are added to the beginning of it as follows:
+```
+def expression(pass_maps, requestvariables=False):
+    if requestvariables==True:
+        return ['variable1', 'variable2', 'variable3']
+```
+If the function is called using `plot_colormap3dslice`, by default the function receives a 2D slice of requested variables. If the variable list also includes the identifier `'3d'`, the function instead receives the full upsampled 3D data set.
 
 ### Numerical helper functions:
 ```
