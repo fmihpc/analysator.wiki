@@ -1,20 +1,3 @@
-# Important Notice 09/11/2020
-The Vorna admins have disabled running user-installed/module-installed binaries on the Vorna login node, so the steps in this guide will not work currently. But doing it on the Ukko2 machine instead of Vorna should work just as well, because they share their home, proj and wrk directories. So instead of the 1st step of the guide immediately below this section, do:
-
-The server is at `ukko2.cs.helsinki.fi`, which is visible from e.g. `login.physics.helsinki.fi`. On your local (linux) computer you can add the following in your `~/.ssh/config` file
-```
-Host ukko2.cs.helsinki.fi 
-  ProxyJump <username>@melkinkari.cs.helsinki.fi
-```
-Replace <username> with your UH user name. With the 2 lines above you can then access ukko2 directly from your computer.
-
-Submitting batch jobs on Vorna works mostly normally, and if you need to run your own python installation on Vorna you can open an interactive session with
-```
-srun --pty bash
-```
-
-Note that this interactive session probably does not have internet access.
-
 # Accessing Vorna
 The server is at `turso.cs.helsinki.fi`, which is visible from e.g. `login.physics.helsinki.fi`. On your local (linux) computer you can add the following in your `~/.ssh/config` file
 ```
@@ -154,19 +137,11 @@ If you need a more specific subset of files transferred or need to use more adva
 
 # Starting an interactive session
 
-1) Run
+1) Running
 
-`srun -c 1 -p short -t 01:00:00 --pty bash`
+`interactive cpu 1 1`
 
-Slurm will then put you in a queue for the requested resources. Eventually you will be allocated the requested resources, after which you should have a 1-core allocation on the "short" partition for 1 hour. Your bash prompt should change so that it now shows the specific node you are on. For instance,
-
-`jesuni@turso:~$`
-
-changes to
-
-`jesuni@vorna-340:~$`
-
-If you also need a specific amount of memory, let's say 1GB, you can add `--mem-per-cpu=1000` to the parameters before `--pty`. You can also change the other parameters to suit your needs.
+will allocate for you 1GB of memory (the first `1`) per core on 1 core (the second `1`) for 4 hours. You can change the parameters if you need more cores and/or memory, or change the `cpu` to `gpu` if you need GPUs and know what you're doing.
 
 # Vorna and Latex
 
