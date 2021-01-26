@@ -37,9 +37,11 @@ This is a bit more complex and requires the use of helper functions. To be added
 
 ## Reading in field solver grid (FSgrid) variables
 
-Since Vlasiator version 5.0, field solver grid (FSgrid) variables are prepended with `fg_`. FSgrid variables are returned as a numpy array, pre-sorted by the reading routine, with dimensions matching the spatial dimensions and, if applicable, vector size. For example, reading volumetric B-fields might yield an array of shape (1024, 736, 736, 3). Note the different routine used for reading the variable.
+Since Vlasiator version 5.0, field solver grid (FSgrid) variables are prepended with `fg_`. FSgrid variables are returned as a numpy array, pre-sorted by the reading routine, with dimensions matching the spatial dimensions and, if applicable, vector size. For example, reading volumetric B-fields might yield an array of shape (1024, 736, 736, 3). There is a separate routine for reading FSgrid variables, but the standard read_variable() routine will redirect to the FSgrid routine if an FSgrid variable is requested.
 
     fg_b = f.read_fsgrid_variable('fg_b')
+
+Please note that FSgrid variables do not support reading via CellID. CellID to coordinate to FSgrid index access has not yet been implemented in Analysator but shall be at a later date.
 
 ## Reading variables with metadata
 
@@ -47,3 +49,16 @@ Since Vlasiator 5.0, metadata is included for stored variables. The function `re
 
     vg_b_vol_with_info = f.read_variable_info('vg_b_vol')
 
+## Reading spatial cut-throughs
+
+Reading a spatial profile through the simulation can be achieved with the cut_through() method. This supports only Vlasov grid data, not FSgrid data. Select the starting and final positions and read the line profile with
+
+    cut=pt.calculations.cut_through(f,pos1,pos2);
+
+here f is the .vlsv file used for reading, pos1 and pos2 are XYZ coordinates (in metres) and the returned structure contains the relevant cellIDs (cut[0]) and position along the cut [cut[1], in metres). You can read the actual cut data with
+
+    variable=get_data(f.read_variable("vg_variablename",cut[0].data))
+
+Plot the data with
+
+    ax.plot(cut[1].data/Re, variable)
