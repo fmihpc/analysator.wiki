@@ -62,3 +62,9 @@ here f is the .vlsv file used for reading, pos1 and pos2 are XYZ coordinates (in
 Plot the data with
 
     ax.plot(cut[1].data/Re, variable)
+
+### Alternative stepped cut-through
+
+Instead of reading all cells along a cut, this alternative function proceeds along the cut in the dominant cartesian direction and returns one cellID per row/column.
+
+    cut = pt.calculations.cut_through_step(f, pos1, pos2)
