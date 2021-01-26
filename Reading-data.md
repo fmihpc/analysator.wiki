@@ -51,7 +51,7 @@ Since Vlasiator 5.0, metadata is included for stored variables. The function `re
 
 ## Reading spatial cut-throughs
 
-Reading a spatial profile through the simulation can be achieved with the cut_through() method. This supports only Vlasov grid data, not FSgrid data. Select the starting and final positions and read the line profile with
+Reading a spatial profile through the simulation can be achieved with the cut_through() method. This supports only Vlasov grid data, not FSgrid data. AMR support is not yet included. Select the starting and final positions and read the line profile with
 
     cut=pt.calculations.cut_through(f,pos1,pos2);
 
