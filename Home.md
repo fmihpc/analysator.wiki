@@ -1,9 +1,6 @@
 # Analysator 
 NOTE: This page is in progress. Old archived instructions are linked at the bottom of the page.
 
-## Using Analysator on Vorna
- * [[Vorna guide]]
-
 ## About Vlasiator data formats
  * [Page on Vlasiator github wiki about output files](https://github.com/fmihpc/vlasiator/wiki/Output-data-formats)
 
@@ -16,6 +13,11 @@ NOTE: This page is in progress. Old archived instructions are linked at the bott
  * [[Scripting]]
  * [[Virtual spacecraft]]
  * [[In-depth information]]
+
+## Computer-specific guides
+ * [[Vorna guide]]
+ * [[Hawk data transfer guide]]
+
 
 ## Old instructions
  * [[Archived old instructions]]
