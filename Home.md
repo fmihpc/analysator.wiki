@@ -1,9 +1,6 @@
 # Analysator 
 NOTE: This page is in progress. Old archived instructions are linked at the bottom of the page.
 
-## About Vlasiator data formats
- * [Page on Vlasiator github wiki about output files](https://github.com/fmihpc/vlasiator/wiki/Output-data-formats)
-
 ## New user documentation
  * [[Installation]]
  * [[Reading data]]
@@ -13,6 +10,9 @@ NOTE: This page is in progress. Old archived instructions are linked at the bott
  * [[Scripting]]
  * [[Virtual spacecraft]]
  * [[In-depth information]]
+
+## About Vlasiator data formats
+ * [Page on Vlasiator github wiki about output files](https://github.com/fmihpc/vlasiator/wiki/Output-data-formats)
 
 ## Computer-specific guides
  * [[Vorna guide]]
