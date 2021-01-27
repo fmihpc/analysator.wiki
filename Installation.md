@@ -21,7 +21,7 @@ A TeX Live installation (or similar) is recommended for formatting of plotting t
 
 # (Optional) deactivate X-windowing
 
-On systems without an x-windowing system (or if using it is prohibitively slow due to e.g. network weather), Analysator can be set to ignore X-windowing and use a non-interactive frontend by setting the system variable `export PTNOINTERACTIVE=1` and to make the setting permanent `echo "export PTNOINTERACTIVE=1" >> ~/.bashrc`.
+On systems without an x-windowing system such as compute nodes on a cluster (or if using it is prohibitively slow due to e.g. network weather), Analysator can be set to ignore X-windowing and use a non-interactive frontend by setting the system variable `export PTNOINTERACTIVE=1` and to make the setting permanent `echo "export PTNOINTERACTIVE=1" >> ~/.bashrc`.
 
 If necessary, the matplotlib frontend can be declared manually with, for example, `export PTBACKEND=Qt5Agg`
 
