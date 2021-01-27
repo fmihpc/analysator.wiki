@@ -14,6 +14,7 @@ NOTE: This page is in progress. Old archived instructions are linked at the bott
  * [[Pre-made plotting routines]]
  * [[Plotting helper routines]]
  * [[Scripting]]
+ * [[Virtual spacecraft]]
  * [[In-depth information]]
 
 ## Old instructions
