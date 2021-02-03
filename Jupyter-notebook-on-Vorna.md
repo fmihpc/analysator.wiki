@@ -1,0 +1,13 @@
+# IT4sci Jupyter notebook interface
+
+University of Helsinki IT4SCI has introduced a (beta-version) Jupyter notebook interface. It can be found at [https://hub.cs.helsinki.fi](https://hub.cs.helsinki.fi)
+
+1. Log in with your UH credentials
+2. Launch a compute task (e.g. 1 day Vorna - make sure you select a task with enough memory)
+3. Using the file interface button on the left-hand-side, navigate to your home directory
+4. Click on `New Launcher` - `Notebook` - `Python3`
+5. Now you should have a Python notebook with a title something like `UntitledXX.ipynb` with a command line. Type `import pytools as pt` and start using Analysator!
+NB: A command (cell) is submitted with `shift+Enter`
+
+## Optional: Changing the notebook backend
+By default, the Python3 notebook uses an `inline` backend which creates simple static plots. Alternatively, before importing pytools, you can activate more interactive backends such as `%matplotlib widget`
