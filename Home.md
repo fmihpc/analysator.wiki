@@ -17,7 +17,7 @@ NOTE: This page is in progress. Old archived instructions are linked at the bott
 ## Computer-specific guides
  * [[Vorna guide]]
  * [[Hawk data transfer guide]]
-
+ * [[Jupyter notebook on Vorna]]
 
 ## Old instructions
  * [[Archived old instructions]]
