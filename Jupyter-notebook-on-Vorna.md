@@ -1,6 +1,6 @@
 # IT4sci Jupyter notebook interface
 
-University of Helsinki IT4SCI has introduced a (beta-version) Jupyter notebook interface. It can be found at [https://hub.cs.helsinki.fi](https://hub.cs.helsinki.fi)
+University of Helsinki IT4SCI has introduced a (beta-version) Jupyter notebook interface. It can be found at [https://hub.cs.helsinki.fi](https://hub.cs.helsinki.fi) and can be accessed only from the internal network or using a VPN.
 
 1. Log in with your UH credentials
 2. Launch a compute task (e.g. 1 day Vorna - make sure you select a task with enough memory). Launching and contacting the server can take some time, so be patient. Sometimes reloading the page can help.
