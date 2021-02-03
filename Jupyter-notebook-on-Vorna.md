@@ -9,5 +9,12 @@ University of Helsinki IT4SCI has introduced a (beta-version) Jupyter notebook i
 5. Now you should have a Python notebook with a title something like `UntitledXX.ipynb` with a command line. Type `import pytools as pt` and start using Analysator!
 NB: A command (cell) is submitted with `shift+Enter`
 
+## No LaTeX support
+The Jupyter environment does not currently include a LaTeX installation, so you should either include `export PTNOLATEX=1` in your Vorna `~/.bashrc` or before importing pytools, write
+```
+import os
+os.environ['PTNOLATEX'] = '1'
+```
+
 ## Optional: Changing the notebook backend
 By default, the Python3 notebook uses an `inline` backend which creates simple static plots. Alternatively, before importing pytools, you can activate more interactive backends such as `%matplotlib widget`
