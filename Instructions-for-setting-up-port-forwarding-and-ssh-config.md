@@ -1,5 +1,5 @@
 * Log into Hawk.
-* On Hawk, add turso to your ssh config (```~/.ssh/config) and use a port for forwarding . Pick a PORT number and use your USERNAME.
+* On Hawk, add turso to your ssh config (```~/.ssh/config```) and use a port for forwarding . Pick a PORT number and use your USERNAME.
  The ssh config should look like this:
 ```
 Host turso
