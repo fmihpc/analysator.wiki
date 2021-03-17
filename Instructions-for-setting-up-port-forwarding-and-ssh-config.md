@@ -11,7 +11,7 @@ Host turso
 
 * Log back into hawk using ssh -R PORT hawkUser@hawk-loginXX.hww.hlrs.de
 
-*Copy your ssh keys to turso using:
+*Copy your ssh key to turso using:
 ```
 ssh-copy-id turso
 ``` 
