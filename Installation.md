@@ -11,8 +11,11 @@ On certain computers, the directory this is done in needs to be different (e.g. 
 
 Analysator should work mostly equally well on both Python 2.7 and Python 3.x.
 
-Analysator only requires a small selection of python libraries, namely matplotlib and numpy. On modern systems, these should be pre-installed. Some legacy sections of Analysator also use MayaVi2 but those are no longer updated or supported. If necessary, matplotlib and numpy can be installed with 
+Analysator only requires a small selection of python libraries, namely matplotlib and numpy. On modern systems, these should be pre-installed. Some legacy sections of Analysator also use MayaVi2 but those are no longer updated or supported. If necessary, matplotlib and numpy can be installed either with 
     `sudo apt-get install -y python-matplotlib python-numpy ipython`
+(if superuser rights are available) or, preferably, with `pip`, e.g.:
+    `pip3.7 install matplotlib==3.3.0 --cache-dir /proj/$USER/.cache --user`
+    `pip3.7 install numpy --cache-dir /proj/$USER/.cache --user`
 
 iPython is recommended for debugging and ease of use.
     `sudo apt-get install -y ipython`
