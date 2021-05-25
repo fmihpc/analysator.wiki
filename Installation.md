@@ -2,14 +2,15 @@
 
 ## HTTPS method
 If you do not have a github account with SSH keys installed, use the HTTPS method.
+
     cd $HOME
-    git clone https://github.com/fmihpc/analysator.git analysator
+    git clone https://github.com/fmihpc/analysator.git
 
 ## SSH method
 This method is recommended, but requires activating your PGP key and linking it with your Github account. If that is the case, downloading a copy of the analysator toolset may be as simple as:
 
     cd $HOME
-    git clone git@github.com:fmihpc/analysator.git analysator
+    git clone git@github.com:fmihpc/analysator.git
 
 On certain computers, the directory this is done in needs to be different (e.g. [[Vorna guide]])
 
