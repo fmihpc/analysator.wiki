@@ -1,6 +1,12 @@
 # Get Analysator
 
-Downloading a copy of the analysator toolset may be as simple as:
+## HTTPS method
+If you do not have a github account with SSH keys installed, use the HTTPS method.
+    cd $HOME
+    git clone https://github.com/fmihpc/analysator.git analysator
+
+## SSH method
+This method is recommended, but requires activating your PGP key and linking it with your Github account. If that is the case, downloading a copy of the analysator toolset may be as simple as:
 
     cd $HOME
     git clone git@github.com:fmihpc/analysator.git analysator
@@ -16,8 +22,9 @@ Analysator only requires a small selection of python libraries, namely matplotli
 (if superuser rights are available) or, preferably, with `pip`, e.g.:
     `pip3.7 install matplotlib==3.3.0 --cache-dir /proj/$USER/.cache --user`
     `pip3.7 install numpy --cache-dir /proj/$USER/.cache --user`
+where the pip binary in use depends on your python version.
 
-iPython is recommended for debugging and ease of use.
+iPython is recommended for debugging and ease of use. This is often already available, but can also be installed manually if necessary.
     `sudo apt-get install -y ipython`
 
 A TeX Live installation (or similar) is recommended for formatting of plotting text. If one is not available on the target system, output can be forced to use TeX-like markup supported directly by matplotlib. This is achieved by setting the system variable `export PTNOLATEX=1` and to make the setting permanent `echo "export PTNOLATEX=1" >> ~/.bashrc`
