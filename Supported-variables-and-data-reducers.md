@@ -80,3 +80,7 @@ The below tables list variable names used in different versions of Vlasiator pro
 | populations/vg_ptensor_nonthermal_offdiagonal   | populations/PTensorBackstreamOffDiagonal |
 | populations/vg_ptensor_thermal_diagonal   | populations/PTensorNonBackstreamDiagonal |
 | populations/vg_ptensor_thermal_offdiagonal   | populations/PTensorNonBackstreamOffDiagonal |
+
+# Analysator data reducers
+
+UNDER CONSTRUCTION
