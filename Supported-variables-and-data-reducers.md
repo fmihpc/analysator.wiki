@@ -57,7 +57,7 @@ The below tables list variable names used in different versions of Vlasiator pro
 | vg_loadbalance_weight | LB_weight            |
 | vg_boundarytype       | Boundary_type        |
 | vg_boundarylayer      | Boundary_layer       |
-| --------------------- | -------------------- |
+
 | Per-population variables | Older per-population variables|
 | --------------------- | -------------------- |
 | populations/vg_rho                           | populations/rho |
@@ -80,4 +80,3 @@ The below tables list variable names used in different versions of Vlasiator pro
 | populations/vg_ptensor_nonthermal_offdiagonal   | populations/PTensorBackstreamOffDiagonal |
 | populations/vg_ptensor_thermal_diagonal   | populations/PTensorNonBackstreamDiagonal |
 | populations/vg_ptensor_thermal_offdiagonal   | populations/PTensorNonBackstreamOffDiagonal |
-| --------------------- | ------------------- |
