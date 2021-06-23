@@ -99,6 +99,13 @@ rclone copy /proj/vlasov/2D/AFC/production_halfres/ allas:vlasiator-2d-afc/produ
 
 3) After the transfer is done, you can delete `include_file.txt` from your home directory. Note: If you don't delete it, the next time you run step 1, the text will be appended to the old file.
 
+## Using wildcards
+
+Wildcards can be used for selecting transferred files by providing the directory and indicating the requested files with `--include`
+```
+rclone copy /proj/vlasov/2D/AFC/production_halfres/ --include "bulk.0000[7-9]??.vlsv" allas:vlasiator-2d-afc/production_halfres/ -P --checkers 16 --transfers 16 --include-from ~/include_file.txt
+```
+
 ## Transferring very large files to Allas
 
 Allas has a maximum file size of 5GB, but because Allas has server-side auto-chunking - meaning that files that exceed this limit are automatically split into 5GB chunks when uploaded to Allas - you don't normally have to worry about this. However, if you're uploading a very large file, say a restart file whose size is measured in TB, transferring this file will take a very long time because parallel transfers can't be used.
