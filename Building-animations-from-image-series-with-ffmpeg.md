@@ -20,7 +20,7 @@ The individual parts of this commandline are:
 ### Note:
 
 * You can specify different framerates for input and output. Since the input, in this case, is "just a bunch of files", that number can be pretty arbitrary. The filter chain defines the output framerate.
-* If a resulting video is too huge to be played in a browser (because, for example, your simulation has ridiculously high resolution), you can subsequently create lower resolution or lower-quality versions of the video by re-encoding them: ```ffmpeg -i highres.mp4 -vf scale=trunc(iw/4):trunc(ih/4) -c:v libx264 -preset slow -qp 24``` for a quarter-resolution, low-quality version for example.
+* If a resulting video is too huge to be played in a browser (because, for example, your simulation has ridiculously high resolution), you can subsequently create lower resolution or lower-quality versions of the video by re-encoding them: ```ffmpeg -i highres.mp4 -vf scale=trunc(iw/4):trunc(ih/4) -c:v libx264 -preset slow -qp 24 lores.mp4``` for a quarter-resolution, low-quality version for example.
 
 ### See also
 
