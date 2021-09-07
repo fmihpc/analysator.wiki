@@ -9,6 +9,7 @@ NOTE: This page is in progress. Old archived instructions are linked at the bott
  * [[Plotting helper routines]]
  * [[Scripting]]
  * [[Virtual spacecraft]]
+ * [[Building animations from image series with ffmpeg]]
  * [[In-depth information]]
 
 ## About Vlasiator data formats
