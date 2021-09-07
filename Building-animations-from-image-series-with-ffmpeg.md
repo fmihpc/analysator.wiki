@@ -8,9 +8,13 @@ ffmpeg -y -f image2 -start_number 1234 -framerate 5 -i ABC_Potato_%07d.png -vf "
 The individual parts of this commandline are:
 * ```-y```: Assume "yes" to every question, especially to overwriting the output file
 * ```-f image2 -start_number 1234 -framerate 5 -i ABC_Potato_%07d.png```: Read input files with names "ABC_Potato_0001234.png, ABC_Potato_0001235.png, ...", assuming an input framerate of 5 fps
-* ```-vf "fps=5,scale=trunc(iw/2)*2:trunc(ih/2)*2"```: Build a filter chain that enforces 5 fps framerate and scales the image size to be an even number of pixels. Some devices (hello, iphone!) won't play videos with an odd size.
+* ```-vf "fps=5,scale=trunc(iw/2)*2:trunc(ih/2)*2"```: Build a [filter chain](https://www.ffmpeg.org/ffmpeg-filters.html) that enforces 5 fps framerate and scales the image size to be an even number of pixels. Some devices (hello, iphone!) won't play videos with an odd size.
 * ```-c:v libx264 -preset slow```: Create video with the H.264 codec, with a bunch of parameters set to reasonable defaults with the "slow" preset (For slightly smaller files, use the "veryslow" preset, for real-time video encoding, consider using "fast" or "veryfast"). 
 * ```-profile baseline```: Only use codec features of the "baseline" feature set of h.264. This ensures that the video is playable on all devices. You get significantly smaller files using the "high" profile, but many mobile devices than refuse to play it.
 * ```-qp 18```: Quantization parameter set to 18. This number determinies the quality of the resulting video. Smaller numbers give better quality. ```-qp 1``` is perfectly lossless video, ```-qp 10``` is visually indistinguishable even on great screens. ```-qp 24``` is about youtube quality.
 * ```-pix_fmt yuv420p```: Encode the resulting video in the YUV420P colour space (which is a horrible digital version of the NTSC colourspace, with reduced chromacity resolution). Unfortunately, this is the only colour space reliably supported on all consumer hardware. If you leave this parameter out, the video will instead be encoded in rgb888, which is *much* better in terms of scientific reproduction of the results (since it won't distort plotting colour scales), but no longer plays on apple hardware.
 * ```outputfile.mp4```: The output file that should be written to.
+
+### See also
+
+[The FFmpeg FAQ page about making movies from images.](https://www.ffmpeg.org/faq.html#How-do-I-encode-single-pictures-into-movies_003f)
