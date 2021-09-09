@@ -3,7 +3,7 @@ When working with Vlasiator simulation results, Analysator usually produces dire
 
 A typical command line to do so looks like this:
 ```
-ffmpeg -y -f image2 -start_number 1234 -framerate 5 -i ABC_Potato_%07d.png -vf "fps=5,scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -preset slow -profile baselin -qp 18 -pix_fmt yuv420p outputfile.mp4
+ffmpeg -y -f image2 -start_number 1234 -framerate 5 -i ABC_Potato_%07d.png -vf "fps=5,scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -preset slow -profile baseline -qp 18 -pix_fmt yuv420p outputfile.mp4
 ```
 **Watch out: ordering of command line options is important**
 
