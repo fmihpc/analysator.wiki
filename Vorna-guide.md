@@ -17,6 +17,7 @@ export PYTHONPATH=$PYTHONPATH:/proj/$USER/.local
 pip3.7 install python-openstackclient --cache-dir /proj/$USER/.cache --user
 pip3.7 install python-swiftclient --cache-dir /proj/$USER/.cache --user
 ```
+
 If e.g. `pip` doesn't find *The Internet*, add these to the exports or your bashrc:
 ```
 export https_proxy=http://www-cache.cs.helsinki.fi:3128
@@ -25,6 +26,7 @@ export HTTP_PROXY=http://www-cache.cs.helsinki.fi:3128
 export HTTPS_PROXY=http://www-cache.cs.helsinki.fi:3128
 ```
 
+As of Sep. 2021, if installation fails on some ssh error on turso03, try the same procedure through turso01. If you get a long stack of errors ending in a gcc failure, make sure to load both the `GCC` and `GCCcore` modules with the version matching the one of your Python module.
 
 ## Configuring the connection
 
