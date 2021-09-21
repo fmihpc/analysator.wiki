@@ -17,6 +17,14 @@ export PYTHONPATH=$PYTHONPATH:/proj/$USER/.local
 pip3.7 install python-openstackclient --cache-dir /proj/$USER/.cache --user
 pip3.7 install python-swiftclient --cache-dir /proj/$USER/.cache --user
 ```
+If e.g. `pip` doesn't find *The Internet*, add these to the exports or your bashrc:
+```
+export https_proxy=http://www-cache.cs.helsinki.fi:3128
+export http_proxy=http://www-cache.cs.helsinki.fi:3128
+export HTTP_PROXY=http://www-cache.cs.helsinki.fi:3128
+export HTTPS_PROXY=http://www-cache.cs.helsinki.fi:3128
+```
+
 
 ## Configuring the connection
 
