@@ -153,12 +153,7 @@ The restart file should now work properly.
 If you need a more specific subset of files transferred or need to use more advanced parameters, please consult the rclone documentation at https://rclone.org/docs/
 
 # Starting an interactive session
-
-1) Running
-
-`interactive cpu 1 1`
-
-will allocate for you 1GB of memory (the first `1`) per core on 1 core (the second `1`) for 4 hours. You can change the parameters if you need more cores and/or memory, or change the `cpu` to `gpu` if you need GPUs and know what you're doing.
+See https://wiki.helsinki.fi/display/it4sci/HPC+Environment+User+Guide#HPCEnvironmentUserGuide-4.2InteractiveSessions as the `interactive` command use is deprecated.
 
 # Vorna and Latex
 
