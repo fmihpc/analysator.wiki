@@ -22,6 +22,8 @@ The individual parts of this commandline are:
 * You can specify different framerates for input and output. Since the input, in this case, is "just a bunch of files", that number can be pretty arbitrary. The filter chain defines the output framerate.
 * If a resulting video is too huge to be played in a browser (because, for example, your simulation has ridiculously high resolution), you can subsequently create lower resolution or lower-quality versions of the video by re-encoding them: ```ffmpeg -i highres.mp4 -vf scale=trunc(iw/4):trunc(ih/4) -c:v libx264 -preset slow -qp 24 lores.mp4``` for a quarter-resolution, low-quality version for example.
 * Instead of `-start_number 1234 -i formatted_file_%07d.png` one can use regular glob patterns: `-pattern_type glob -i 'some_imgs_*.png'`. This does not fail if some frame is missing.
+* To crop a video that's too large, add a ```-vf crop=xsize,ysize[,xoffset,yoffset]``` parameter before the other ```-vf```. If you don't specify xoffset and yoffset, the cropped section will be taken from the middle of the source video. Othrwise, xoffset and yoffset specify coordinates of the top left corner.
+
 
 ### See also
 
