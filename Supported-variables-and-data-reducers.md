@@ -87,30 +87,37 @@ Post-processed derived variables (called somewhat mistakenly datareducers) are a
 
 The up-to-date list of datareducers can always be found in `pyVlsv/reduction.py`
 
-## List of datareducers for Vlasiator versions 1...3
+## List of datareducers for Vlasiator versions 1...4. Note: If several populations exist for a v4 multipop run, temperature reducers are incorrect. If the value is available directly instead of as a datareducer, that name is listed instead in parathentheses. If it is available through multipop datareducers, it is shown with "mpop".
 
-| datareducer | explanation |
-| --------------------- | -------------------- |
-| v | velocity |
-| vms | magnetosonic speed | 
-| vs | sound speed | 
-| va | Alfvén speed | 
-| ma | Alfvén Mach number | 
-| mms | magnetosonic Mach number | 
-| vparallel | V parallel to B |
-| vperpendicular | V perpendicular to B |
-| vparallelbackstream | non-thermal proton V, parallel to B |
-| vperpendicularbackstream | non-thermal proton V, perpendicular to B |
-| vparallelnonbackstream | thermal proton V, parallel to B |
-| vperpendicularnonbackstream | thermal proton V, perpendicular to B |
-| eparallel | E component parallel to B |
-| eperpendicular | E component perpendicular to B |
-| pdyn | dynamic pressure |
-| pdynx | dynamic pressure from only x-directional velocity |
-| poynting | Poynting vector |
-| firstadiabatic | mean first adiabatic invariant |
+| v5 datareducer | v1...4 datareducer |  explanation |
+| --------------------- | -------------------- | -------------------- |
+| (vg_v) | v | velocity |
+| vg_vms | vms | magnetosonic speed | 
+| vg_vs | vs | sound speed | 
+| vg_va | va | Alfvén speed | 
+| vg_ma | ma | Alfvén Mach number | 
+| vg_mms | mms | magnetosonic Mach number | 
+| vg_di | di | Ion inertial length |
+| vg_v_parallel | vparallel | V parallel to B |
+| vg_v_perpendicular | vperpendicular | V perpendicular to B |
+| "mpop" | vparallelbackstream | non-thermal proton V, parallel to B |
+| "mpop" | vperpendicularbackstream | non-thermal proton V, perpendicular to B |
+| "mpop" | vparallelnonbackstream | thermal proton V, parallel to B |
+| "mpop" | vperpendicularnonbackstream | thermal proton V, perpendicular to B |
+| vg_e_parallel | eparallel | E component parallel to B |
+| vg_e_perpendicular | eperpendicular | E component perpendicular to B |
+| vg_pdyn | pdyn | dynamic pressure |
+| vg_pdynx | pdynx | dynamic pressure from only x-directional velocity |
+| vg_poynting | poynting | Poynting vector |
+| n/a | firstadiabatic | mean first adiabatic invariant |
+| vg_egradpe_parallel |  n/a | Electric field electron pressure gradient term parallel to B |
+| vg_egradpe_perpendicular |  n/a |  Electric field electron pressure gradient term perpendicular to B |
+| vg_restart_v | restart_v | estimate V from a restart file |
+| vg_restart_rho | restart_rho | estimate particle number density from a restart file |
+| vg_restart_rhom | restart_rhom | estimate mass density from a restart file |
+| vg_restart_rhoq | restart_rhoq |  estimate charge density from a restart file |
 
-## List of per-population datareducers for Vlasiator versions 4 and 5 (multipop, replace `pop` with required population name)
+## List of per-population datareducers for Vlasiator versions 4 and 5. For these multipop datareducers, replace `pop` with required population name. If `pop/` is omitted, a sum over per-population values is provided.
 
 | v5 datareducer | v4 datareducer | explanation |
 | --------------------- | -------------------- | -------------------- |
