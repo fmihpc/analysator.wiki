@@ -83,7 +83,7 @@ The below tables list variable names used in different versions of Vlasiator pro
 
 # Analysator datareducers
 
-Post-processed derived variables (called somewhat mistakenly datareducers) are available in analysator. One limitation is that in current versions of analysator (as of June 2021) all datareducers require Vlasov grid variables as they work with CellID lists. Also, datareducers do not support spatial or temporal derivatives. However, both use of FSgrid variables and spatial and temporal derivatives in plotting routines is possible via expressions and external functions as called by `plot_colormap` and other such plotting routines (see also `plot_helpers.py`).
+Post-processed derived variables (called somewhat mistakenly datareducers) are available in analysator. One limitation is that in current versions of analysator (as of March 2022) all datareducers require Vlasov grid variables as they work with CellID lists. Also, datareducers do not support spatial or temporal derivatives. However, both use of FSgrid variables and spatial and temporal derivatives in plotting routines is possible via expressions and external functions as called by `plot_colormap` and other such plotting routines (see also `plot_helpers.py`).
 
 The up-to-date list of datareducers can always be found in `pyVlsv/reduction.py`
 
@@ -110,7 +110,81 @@ The up-to-date list of datareducers can always be found in `pyVlsv/reduction.py`
 | poynting | Poynting vector |
 | firstadiabatic | mean first adiabatic invariant |
 
-## List of datareducers for Vlasiator version 4 (multipop)
+## List of per-population datareducers for Vlasiator versions 4 and 5 (multipop, replace `pop` with required population name)
 
-| datareducer | explanation |
-| --------------------- | -------------------- |
+| v5 datareducer | v4 datareducer | explanation |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_rhom | pop/rhom | mass density  |
+| pop/vg_rhoq | pop/rhoq | charge density  |
+| pop/vg_pdyn | pop/pdyn | dynamic pressure  |
+| pop/vg_pdynx | pop/pdynx | dynamic pressure from only x-directional velocity  |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_v_parallel | pop/vparallel | V parallel to B   |
+| pop/vg_v_perpendicular | pop/vperpendicular | V perpendicular to B  |
+| pop/vg_v_parallel_nonthermal | pop/vparallelbackstream | non-thermal V, parallel to B  |
+| pop/vg_v_perpendicular_nonthermal | pop/vperpendicularbackstream | non-thermal V, perpendicular to B  |
+| pop/vg_v_parallel_thermal | pop/vparallelnonbackstream | thermal V, parallel to B  |
+| pop/vg_v_perpendicular_thermal| pop/vperpendicularnonbackstream | thermal V, perpendicular to B  |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_thermalvelocity | pop/thermalvelocity | estimate of thermal velocity  |
+| pop/vg_larmor | pop/larmor | estimate of representative Larmor radius  |
+| pop/vg_firstadiabatic | pop/firstadiabatic | estimate of first adiabatic invariant (old!) |
+| pop/vg_gyroperiod | pop/gyroperiod | gyroperiod  |
+| pop/vg_plasmaperiod | pop/plasmaperiod | plasma period  |
+| pop/vg_precipitationintegralenergyflux |n/a| Integral energy flux of precipitating particles, estimate (several energy channels) |
+| pop/vg_precipitationmeanenergy |n/a| Mean energy of channel for precipitating particle fluxes |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_pressure | pop/pressure | pressure  |
+| pop/vg_ptensor | pop/ptensor | pressure tensor  |
+| pop/vg_ptensor_rotated | pop/ptensorrotated | pressure tensor, rotated to align with B  |
+| pop/vg_p_parallel | pop/pparallel | pressure, parallel to B  |
+| pop/vg_p_perpendicular | pop/pperpendicular | pressure, perpendicular to B  |
+| pop/vg_p_anisotropy | pop/pperpoverpar | ratio of perpendicular pressure to parallel pressure  |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_p_nonthermal | pop/pbackstream | pressure due to non-thermal particles  |
+| pop/vg_ptensor_nonthermal | pop/ptensorbackstream | pressure tensor due to non-thermal particles  |
+| pop/vg_ptensor_rotated_nonthermal | pop/ptensorrotatedbackstream | pressure tensor due to non-thermal particles, rotated to align with B  |
+| pop/vg_p_parallel_nonthermal | pop/pparallelbackstream | pressure component due to non-thermal particles, parallel to B  |
+| pop/vg_p_perpendicular_nonthermal | pop/pperpendicularbackstream | pressure component due to non-thermal particles, perpendicular to B  |
+| pop/vg_p_anisotropy_nonthermal | pop/pperpoverparbackstream | ratio of perpendicular pressure to parallel pressure for non-thermal particles |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_p_thermal | pop/pnonbackstream |  pressure due to thermal particles |
+| pop/vg_ptensor_thermal | pop/ptensornonbackstream | pressure tensor due to thermal particles  |
+| pop/vg_ptensor_rotated_thermal | pop/ptensorrotatednonbackstream | pressure tensor due to thermal particles, rotated to align with B  |
+| pop/vg_p_parallel_thermal | pop/pparallelnonbackstream | pressure component due to thermal particles, parallel to B   |
+| pop/vg_p_perpendicular_thermal | pop/pperpendicularnonbackstream | pressure component due to thermal particles, perpendicular to B  |
+| pop/vg_p_anisotropy_thermal | pop/pperpoverparnonbackstream | ratio of perpendicular pressure to parallel pressure for thermal particles  |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_temperature | pop/temperature | temperature  |
+| pop/vg_ttensor | pop/ttensor | temperature tensor  |
+| pop/vg_ttensor_rotated | pop/ttensorrotated | temperature tensor, rotated to align with B  |
+| pop/vg_t_parallel | pop/tparallel | temperature, parallel to B   |
+| pop/vg_t_perpendicular | pop/tperpendicular | temperature, perpendicular to B  |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_t_nonthermal | pop/tbackstream | temperature of non-thermal particles  |
+| pop/vg_ttensor_nonthermal | pop/ttensorbackstream | temperature tensor of non-thermal particles |
+| pop/vg_ttensor_rotated_nonthermal | pop/ttensorrotatedbackstream | temperature tensor of non-thermal particles, rotated to align with B |
+| pop/vg_t_parallel_nonthermal | pop/tparallelbackstream | temperature component of non-thermal particles, parallel to B |
+| pop/vg_t_perpendicular_nonthermal | pop/tperpendicularbackstream | temperature component of non-thermal particles, perpendicular to B  |
+| pop/vg_t_thermal | pop/tnonbackstream | temperature of thermal particles |
+| --------------------- | -------------------- | -------------------- |
+| "pop/vg_ttensor_thermal | pop/ttensornonbackstream | temperature tensor of thermal particles |
+| pop/vg_ttensor_rotated_thermal | pop/ttensorrotatednonbackstream | temperature temperature tensor of thermal particles, rotated to align with B |
+| pop/vg_t_parallel_thermal | pop/tparallelnonbackstream | temperature component of thermal particles, parallel to B |
+| pop/vg_t_perpendicular_thermal | pop/tperpendicularnonbackstream | temperature component of thermal particles, perpendicular to B  |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_t_anisotropy | pop/tperpoverpar | ratio of perpendicular temperature to parallel temperature |
+| pop/vg_t_anisotropy_nonthermal | pop/tperpoverparbackstream | ratio of perpendicular temperature to parallel temperature for non-thermal particles  |
+| pop/vg_t_anisotropy_thermal | pop/tperpoverparnonbackstream | ratio of perpendicular temperature to parallel temperature for thermal particles  |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_agyrotropy | pop/agyrotropy | agyrotropy (according to Swisdak 2016) |
+| pop/vg_agyrotropy_nonthermal | pop/agyrotropybackstream | agyrotropy for non-thermal particles |
+| pop/vg_agyrotropy_thermal | pop/agyrotropynonbackstream | agyrotropy for thermal particles |
+| --------------------- | -------------------- | -------------------- |
+| pop/vg_beta | pop/beta | plasma beta  |
+| pop/vg_beta_parallel | pop/betaparallel | plasma beta, component parallel to B  |
+| pop/vg_beta_perpendicular | pop/betaperpendicular | plasma beta, component perpendicular to B   |
+| pop/vg_beta_anisotropy | pop/betaperpoverpar |  ratio of perpendicular beta to parallel beta |
+| pop/vg_beta_anisotropy_nonthermal | pop/betaperpoverparbackstream | ratio of perpendicular beta to parallel beta for non-thermal particles  |
+| pop/vg_beta_anisotropy_thermal | pop/betaperpoverparnonbackstream | ratio of perpendicular beta to parallel beta for thermal particles  |
+| --------------------- | -------------------- | -------------------- |
