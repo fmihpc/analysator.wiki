@@ -38,7 +38,7 @@ To use the created virtual environment in Jupyterhub, go to the directory where 
 ```
 python -m ipykernel install --user --name=virtualEnvName --display-name MyPythonEnv
 ```
-If somehow you want to remove the python environment Completely, first get all the kernels by typing `jupyter kernelspec list`
+If somehow you want to remove the python environment completely, first get all the kernels by typing `jupyter kernelspec list`
 and remove the `"kernel-to-remove"` kernel by typing `jupyter kernelspec uninstall kernel-to-remove`. And finally remove the `"virtuelEnvName"` directory
 
 ## Optional: Changing the notebook backend
