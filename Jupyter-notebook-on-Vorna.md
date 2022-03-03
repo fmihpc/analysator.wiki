@@ -38,6 +38,8 @@ To use the created virtual environment in Jupyterhub, go to the directory where 
 ```
 python -m ipykernel install --user --name=virtualEnvName --display-name MyPythonEnv
 ```
+When you want to use the kernel "MyPythonEnv", you can just click the MyPythonEnv at jupyterhub interface to create jupyter notebook like `UntitledXX.ipynb` or change `.ipynb` files you already have by using the kernel menu or by clicking `Python 3` on the top right corner on the jupyterhub interface.
+
 If somehow you want to remove the python environment completely, first get all the kernels by typing `jupyter kernelspec list`
 and remove the `"kernel-to-remove"` kernel by typing `jupyter kernelspec uninstall kernel-to-remove`. And finally remove the `"virtuelEnvName"` directory
 
