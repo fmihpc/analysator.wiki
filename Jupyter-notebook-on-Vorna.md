@@ -17,5 +17,29 @@ import os
 os.environ['PTNOLATEX'] = '1'
 ```
 
+## Creating virtual environment in jupyterhub
+Start your jupyterhub and go to `file-> New-> terminal` and go to the `proj/$USER` directory and create your virtual environment `"virtualEnvName"` by typing 
+```
+python -m venv virtualEnvName
+```
+Activate the `virtuelEnvName` and start installing required packages and/or packages you want, for example
+
+```
+source /proj/$USER/virtualEnvName/bin/activate
+pip install virtualenvwrapper ipykernel matplotlib==3.2.1 scipy 
+```
+To add **analysator** in your python environment, type the following in the jupyterhub terminal 
+```
+source /proj/$USER/virtualEnvName/bin/virtualenvwrapper.sh
+add2virtualenv /directory/where/analysator/is/located/analysator
+```
+To use the created virtual environment in Jupyterhub, go to the directory where your virtualEnvName is located and type the following in the jupyterhub terminal, a python environment name will appear "MyPythonEnv" in your jupyterhub 
+
+```
+python -m ipykernel install --user --name=virtualEnvName --display-name MyPythonEnv
+```
+If somehow you want to remove the python environment Completely, first get all the kernels by typing `jupyter kernelspec list`
+and remove the `"kernel-to-remove"` kernel by typing `jupyter kernelspec uninstall kernel-to-remove`. And finally remove the `"virtuelEnvName"` directory
+
 ## Optional: Changing the notebook backend
 By default, the Python3 notebook uses an `inline` backend which creates simple static plots. Alternatively, before importing pytools, you can activate more interactive backends such as `%matplotlib widget` or `%matplotlib ipympl` (for re-scalable and rotatable 3D plots)
