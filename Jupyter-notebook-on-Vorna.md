@@ -17,7 +17,7 @@ import os
 os.environ['PTNOLATEX'] = '1'
 ```
 
-## Creating virtual environment in jupyterhub
+## Creating Python virtual environment in jupyterhub
 Start your jupyterhub and go to `file-> New-> terminal` and go to the `proj/$USER` directory and create your virtual environment `"virtualEnvName"` by typing 
 ```
 python -m venv virtualEnvName
