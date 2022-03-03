@@ -28,7 +28,7 @@ Activate the `virtuelEnvName` and start installing required packages and/or pack
 source /proj/$USER/virtualEnvName/bin/activate
 pip install virtualenvwrapper ipykernel matplotlib==3.2.1 scipy 
 ```
-To add **analysator** in your python environment, type the following in the jupyterhub terminal (using virtualenvwrapper) 
+To add **analysator** in your python virtual environment, type the following in the jupyterhub terminal (using virtualenvwrapper) 
 ```
 source /proj/$USER/virtualEnvName/bin/virtualenvwrapper.sh
 add2virtualenv /directory/where/analysator/is/located/analysator
