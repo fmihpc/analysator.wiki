@@ -26,10 +26,21 @@ The individual parts of this commandline are:
 * To crop a video that's too large, add a ```-vf crop=xsize,ysize[,xoffset,yoffset]``` parameter before the other ```-vf```. If you don't specify xoffset and yoffset, the cropped section will be taken from the middle of the source video. Othrwise, xoffset and yoffset specify coordinates of the top left corner.
 * There is a [huge selection](https://ffmpeg.org/ffmpeg-filters.html) of other filters you can put into the encoding chain. Some of which can be useful for our purposes:
   * [drawbox](https://ffmpeg.org/ffmpeg-filters.html#drawbox)
-  * [drawtext](https://ffmpeg.org/ffmpeg-filters.html#drawtext-1) (Also see its "timecode" parameter to overlay simulation time, if you forgot to render it into the frames)
+  * [drawtext](https://ffmpeg.org/ffmpeg-filters.html#drawtext-1) (Also see its "timecode" parameter to overlay simulation time, if you forgot to render it into the frames); this requires specific ffmpeg build options though (see below for a ImageMagick solution)
   * [drawgrid](https://ffmpeg.org/ffmpeg-filters.html#drawgrid)
   * [overlay](https://ffmpeg.org/ffmpeg-filters.html#overlay-1) can be used both to put videos above each other and to put a vlasiator logo over the video. See the examples.
 
 ### See also
+
+`ImageMagick` is handy for pre-processing animation frames. Here's a snippet to draw a time string to a bunch of frames. Font selection is a bit choose, providing a font file seems a good idea.
+```
+module load ImageMagick #needed on Turso, at least
+for filename in path_to_images/*.png; do
+  outfn=output_path/${filename##*/}
+  tstr=$((10#${filename:92:7}+1300))
+  convert $filename -font /proj/mjalho/visit_scripts/NewCM10-Regular.otf \
+   -fill black -pointsize 40 -gravity NorthWest -draw "text 132,60 't = $tstr s'" $outfn
+done
+```
 
 [The FFmpeg FAQ page about making movies from images.](https://www.ffmpeg.org/faq.html#How-do-I-encode-single-pictures-into-movies_003f)
