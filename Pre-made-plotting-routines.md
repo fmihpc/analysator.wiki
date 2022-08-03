@@ -12,7 +12,7 @@ This is the basic 2-dimensional data plotting routine. Detailed instructions for
 
 This is an extension of plot_colormap, used to plot two-dimensional slices of 3D AMR data. Detailed instructions for [[plot_colormap3dslice]]. Sample use:
 
-    pt.plot.plot_colormap(filename='/path/to/file/bulk.0001234.vlsv', var='proton/vg_rho', draw=1, normal='y')
+    pt.plot.plot_colormap3dslice(filename='/path/to/file/bulk.0001234.vlsv', var='proton/vg_rho', draw=1, normal='y')
 
 ## plot_vdf
 
