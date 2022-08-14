@@ -88,5 +88,6 @@ bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))
 
 pt.plot.plot_threeslice(filename=bulkLocation+bulkname, var ='proton/vg_rho', colormap = 'plasma', vmin = 1e4,vmax=5e6, step=j, outputdir=outputLocation,outputfile='test_threeslice_{}_{}.png'.format(run,j), Earth=1,cutpointre=[0,0,0], slices='yz' )
 ```
-![test_colormap_3dslice_rho_yeq0_EGL_800](https://user-images.githubusercontent.com/85937369/184539502-84060b50-600f-4346-8869-19b9f04dd7af.png)
+
+![test_threeslice_EGL_857](https://user-images.githubusercontent.com/85937369/184539525-c6ba6366-093e-4fb4-8168-697871de09dc.png)
 
