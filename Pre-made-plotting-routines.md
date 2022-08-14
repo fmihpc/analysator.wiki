@@ -69,3 +69,24 @@ This routine plots slices or projections of a 3V velocity distribution function.
 
 This routine plots line profile cuts across a 3V velocity distribution function.
 
+## plot_threeslice
+
+Detailed example:
+
+```
+import pytools as pt
+
+# Defining source and output file locations
+run = 'EGL'
+dim = '3D'
+bulk = 'bulk1.egl'
+bulkLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/bulk/'.format(dim, run)
+fluxLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/flux/'.format(dim, run)
+outputLocation = './'
+j=857                       #EGL --- pressure pulse arrival time
+bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))
+
+pt.plot.plot_threeslice(filename=bulkLocation+bulkname, var ='proton/vg_rho', colormap = 'plasma', vmin = 1e4,vmax=5e6, step=j, outputdir=outputLocation,outputfile='test_threeslice_{}_{}.png'.format(run,j), Earth=1,cutpointre=[0,0,0], slices='yz' )
+```
+![test_colormap_3dslice_rho_yeq0_EGL_800](https://user-images.githubusercontent.com/85937369/184539502-84060b50-600f-4346-8869-19b9f04dd7af.png)
+
