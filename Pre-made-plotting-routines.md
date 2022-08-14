@@ -59,6 +59,29 @@ pt.plot.plot_colormap3dslice(filename=bulkLocation+bulkname,var='proton/vg_rho',
 
 ![test_colormap_3dslice_rho_yeq0_EGL_800](https://user-images.githubusercontent.com/85937369/184535926-f5ca2b95-a15d-484a-b51d-9b9f0b986841.png)
 
+## plot_threeslice
+
+Detailed example:
+
+```
+import pytools as pt
+
+# Defining source and output file locations
+run = 'EGL'
+dim = '3D'
+bulk = 'bulk1.egl'
+bulkLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/bulk/'.format(dim, run)
+fluxLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/flux/'.format(dim, run)
+outputLocation = './'
+j=857                       #EGL --- pressure pulse arrival time
+bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))
+
+pt.plot.plot_threeslice(filename=bulkLocation+bulkname, var ='proton/vg_rho', colormap = 'plasma', vmin = 1e4,vmax=5e6, step=j, outputdir=outputLocation,outputfile='test_threeslice_{}_{}.png'.format(run,j), Earth=1,cutpointre=[0,0,0], slices='yz' )
+```
+
+![test_threeslice_EGL_857](https://user-images.githubusercontent.com/85937369/184539525-c6ba6366-093e-4fb4-8168-697871de09dc.png)
+
+
 ## plot_vdf
 
 This routine plots slices or projections of a 3V velocity distribution function. Detailed instructions for [[plot_vdf]].
@@ -102,26 +125,3 @@ pt.plot.plot_vdf(filename=bulkLocation+bulkname,cellids=[cid],box=[-VDFlim,VDFli
 ## plot_vdf_profiles
 
 This routine plots line profile cuts across a 3V velocity distribution function.
-
-## plot_threeslice
-
-Detailed example:
-
-```
-import pytools as pt
-
-# Defining source and output file locations
-run = 'EGL'
-dim = '3D'
-bulk = 'bulk1.egl'
-bulkLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/bulk/'.format(dim, run)
-fluxLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/flux/'.format(dim, run)
-outputLocation = './'
-j=857                       #EGL --- pressure pulse arrival time
-bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))
-
-pt.plot.plot_threeslice(filename=bulkLocation+bulkname, var ='proton/vg_rho', colormap = 'plasma', vmin = 1e4,vmax=5e6, step=j, outputdir=outputLocation,outputfile='test_threeslice_{}_{}.png'.format(run,j), Earth=1,cutpointre=[0,0,0], slices='yz' )
-```
-
-![test_threeslice_EGL_857](https://user-images.githubusercontent.com/85937369/184539525-c6ba6366-093e-4fb4-8168-697871de09dc.png)
-
