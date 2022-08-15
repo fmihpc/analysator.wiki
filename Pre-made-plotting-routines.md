@@ -8,7 +8,8 @@ This is the basic 2-dimensional data plotting routine. Detailed instructions for
 
     pt.plot.plot_colormap(filename='/path/to/file/bulk.0001234.vlsv', var='proton/vg_rho', draw=1)
 
-Detailed example:
+<details Example Code>
+<summary>
 ```
 import pytools as pt
 
@@ -25,6 +26,8 @@ bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))       # Bulk file name
 
 pt.plot.plot_colormap(filename=bulkLocation+bulkname,var='Temperature',boxre=[-7,13,-10,10],run=run,colormap='hot_desaturated',vmin=5e5,vmax=5e8,step=j,outputdir=outputLocation,outputfile='test_colormap_{}_{}.png'.format(run,j),fluxdir=fluxLocation,fluxlines=6,Earth=1)
 ```
+</summary>
+</details>
 
 ![test_colormap_BCH_4000](https://user-images.githubusercontent.com/85937369/184535908-58c469a2-5a77-4e00-807c-aabe5b3f105a.png)
 
@@ -34,7 +37,8 @@ This is an extension of plot_colormap, used to plot two-dimensional slices of 3D
 
     pt.plot.plot_colormap3dslice(filename='/path/to/file/bulk.0001234.vlsv', var='proton/vg_rho', draw=1, normal='y')
 
-Detailed example:
+<details Example Code>
+<summary>
 ```
 import pytools as pt
 
@@ -56,13 +60,16 @@ bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))       # Bulk file name
 
 pt.plot.plot_colormap3dslice(filename=bulkLocation+bulkname,var='proton/vg_rho', boxre=[-15,15,-15,15], normal =normal, run=run,colormap='plasma',vmin=5e5,vmax=2e7,step=j,outputdir=outputLocation,outputfile='test_colormap_3dslice_rho_{}eq{}_{}_{}.png'.format(normal,cutpoint, run, j), Earth=1, streamlines = streamlines, cutpointre=cutpoint)
 ```
+</summary>
+</details>
 
 ![test_colormap_3dslice_rho_yeq0_EGL_800](https://user-images.githubusercontent.com/85937369/184535926-f5ca2b95-a15d-484a-b51d-9b9f0b986841.png)
 
 ## plot_threeslice
 
-Detailed example:
 
+<details Example Code>
+<summary>
 ```
 import pytools as pt
 
@@ -78,6 +85,8 @@ bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))
 
 pt.plot.plot_threeslice(filename=bulkLocation+bulkname, var ='proton/vg_rho', colormap = 'plasma', vmin = 1e4,vmax=5e6, step=j, outputdir=outputLocation,outputfile='test_threeslice_{}_{}.png'.format(run,j), Earth=1,cutpointre=[0,0,0], slices='yz' )
 ```
+</summary>
+</details>
 
 ![test_threeslice_EGL_857](https://user-images.githubusercontent.com/85937369/184539525-c6ba6366-093e-4fb4-8168-697871de09dc.png)
 
@@ -86,8 +95,8 @@ pt.plot.plot_threeslice(filename=bulkLocation+bulkname, var ='proton/vg_rho', co
 
 This routine plots slices or projections of a 3V velocity distribution function. Detailed instructions for [[plot_vdf]].
 
-Detailed example **(needs troubleshooting)**:
-
+<details Example Code **(needs troubleshooting)**>
+<summary>
 ```
 import pytools as pt
 
@@ -118,8 +127,9 @@ bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))       # Bulk file name
 
 pt.plot.plot_vdf(filename=bulkLocation+bulkname,cellids=[cid],box=[-VDFlim,VDFlim,-VDFlim,VDFlim],xy=1,fmin=fmin,fmax=fmax,axisunit=6,colormap='nipy_spectral',cbulk=None, slicethick=0, outputdir=outputLocation, outputfile='test_vdf_xy_{}_{}_{}_x{}y{}z{}.png'.format(run,j,cid, x, y, z))
 ```
+</summary>
+</details>
 ![test_vdf_xy_EGL_1000_11385_x-63710000 0y0 0z0 0](https://user-images.githubusercontent.com/85937369/184540166-8606c64c-b69e-4452-a44d-3f21150f974c.png)
-
 
 
 ## plot_vdf_profiles
