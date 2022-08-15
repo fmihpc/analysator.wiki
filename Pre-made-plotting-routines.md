@@ -11,6 +11,7 @@ This is the basic 2-dimensional data plotting routine. Detailed instructions for
 
 <details>
 <summary>Example Code </summary>
+
 ```
 import pytools as pt
 
@@ -40,6 +41,7 @@ This is an extension of plot_colormap, used to plot two-dimensional slices of 3D
 
 <details>
 <summary>Example Code</summary>
+
 ```
 import pytools as pt
 
@@ -71,6 +73,7 @@ pt.plot.plot_colormap3dslice(filename=bulkLocation+bulkname,var='proton/vg_rho',
 
 <details>
 <summary>Example Code</summary>
+
 ```
 import pytools as pt
 
@@ -98,6 +101,7 @@ This routine plots slices or projections of a 3V velocity distribution function.
 
 <details>
 <summary>Example Code **(needs troubleshooting)**</summary>
+
 ```
 import pytools as pt
 
