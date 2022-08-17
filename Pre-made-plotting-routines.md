@@ -135,3 +135,56 @@ pt.plot.plot_vdf(filename=bulkLocation+bulkname,cellids=[cid],box=[-VDFlim,VDFli
 ## plot_vdf_profiles
 
 This routine plots line profile cuts across a 3V velocity distribution function.
+
+## plot_ionosphere
+
+This routine plots polar-cap views of ionosphere quantities (from 3D simulations with the new ionosphere model).
+
+These can stand on their own, like:
+```
+pt.plot.plot_ionosphere(filedir="./", step=1023, run="EGI", outputdir="./ionosphereplot", var="ig_fac",vmin=-1-7,vmax=1e-7, lin=True, wmark="NE", viewdir=-1)
+```
+![image](https://user-images.githubusercontent.com/6574739/185144314-97402d70-0f68-4e5d-9f6f-60417ac084dc.png)
+
+
+Or they can be used as insets in larger plots:
+<details>
+
+<summary>Example code</summary>
+
+```
+    fig = plt.figure(figsize=(10.,10.*(3./4.)), dpi=150)
+    ax_bg = fig.add_axes([.1,.1,.9,.9])
+    f=pt.vlsvfile.VlsvReader(filename)
+    stepstr = '_'+filename[-12:-5]
+
+    pt.plot.plot_colormap3dslice(filename=filename, run="fixedmoments", outputdir="./", var="proton/vg_rho",colormap="hot_desaturated", boxre=[-45,15,-25,25], vmin=1e4, vmax=1e7, axes=ax_bg)
+
+    # FACS
+    ax_fac_north = inset_axes(ax_bg, width="30%", height="25%", loc='upper left', bbox_transform=ax_bg.transAxes)
+    pt.plot.plot_ionosphere(filename=filename,run="fixedmoments",axes=ax_fac_north,var="ig_fac", vmin=-5e-7, vmax=5e-7, viewdir=1, lin=True, usesci=False)
+    ax_fac_south = inset_axes(ax_bg, width="30%", height="25%", loc='lower left', bbox_transform=ax_bg.transAxes)
+    pt.plot.plot_ionosphere(filename=filename,run="fixedmoments",axes=ax_fac_south,var="ig_fac", vmin=-5e-7, vmax=5e-7, viewdir=-1, lin=True, usesci=False)
+
+    # sigmah
+    ax_sigma_north = inset_axes(ax_bg, width="30%", height="25%", loc='upper center', bbox_transform=ax_bg.transAxes)
+    pt.plot.plot_ionosphere(filename=filename,run="fixedmoments",axes=ax_sigma_north,var="ig_sigmah", vmin=0, vmax=10, viewdir=1, lin=True, colormap="viridis", scale=0.7, usesci=False)
+    ax_sigma_south = inset_axes(ax_bg, width="30%", height="25%", loc='lower center', bbox_transform=ax_bg.transAxes)
+    pt.plot.plot_ionosphere(filename=filename,run="fixedmoments",axes=ax_sigma_south,var="ig_sigmah", vmin=0, vmax=10, viewdir=-1, lin=True, colormap="viridis", scale=0.7, usesci=False)
+
+    # Potential
+    ax_potential_north = inset_axes(ax_bg, width="30%", height="25%", loc='upper right', bbox_transform=ax_bg.transAxes)
+    pt.plot.plot_ionosphere(filename=filename,run="fixedmoments",axes=ax_potential_north,var="ig_potential", viewdir=1, colormap="PuOr", vmin=-1.2e4, vmax=1.2e4, lin=True, usesci=False)
+    ax_potential_south = inset_axes(ax_bg, width="30%", height="25%", loc='lower right', bbox_transform=ax_bg.transAxes)
+    pt.plot.plot_ionosphere(filename=filename,run="fixedmoments",axes=ax_potential_south,var="ig_potential", viewdir=-
+1, colormap="PuOr", vmin=-1.2e4, vmax=1.2e4, lin=True, usesci=False)
+
+    outputfile = "./fixedmoments_proton_vg_rho_plus_ionosphere"+stepstr+".png"
+    savefig_pad=0.01
+    bbox_inches='tight'
+    plt.savefig(outputfile,dpi=300, bbox_inches=bbox_inches, pad_inches=savefig_pad)
+```
+
+</details>
+
+![image](https://user-images.githubusercontent.com/6574739/185144417-1614de06-bc7e-4e8a-9b8d-e927f119ae90.png)
