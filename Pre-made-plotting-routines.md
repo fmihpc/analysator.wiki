@@ -114,29 +114,23 @@ fluxLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/flux/'.format(dim, run)
 outputLocation = './'
 f=pt.vlsvfile.VlsvReader(bulkLocation+bulkname)
 
-# Axis limits for VDF plots [in m/s]
-VDFlim = 1e6
-fmax = 1e-7
-fmin = 1e-20
-#setThreshold = 1e-20
-
 #find simulation cell near specified x,y,z coordinates
 R_EARTH = 6.371e6
-x = -10 * R_EARTH
-y = 0 * R_EARTH
-z = 0 * R_EARTH
+x = -10
+y = 0
+z = 0
+VDFlim = 2e6
 cidrequest = f.get_cellid([x*R_EARTH, y*R_EARTH, z*R_EARTH])
 cid = plot_vdf.getNearestCellWithVspace(f, cidrequest)
 j = 1000
 bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))       # Bulk file name
 
-pt.plot.plot_vdf(filename=bulkLocation+bulkname,cellids=[cid],box=[-VDFlim,VDFlim,-VDFlim,VDFlim],xy=1,fmin=fmin,fmax=fmax,axisunit=6,colormap='nipy_spectral',cbulk=None, slicethick=0, outputdir=outputLocation, outputfile='test_vdf_xy_{}_{}_{}_x{}y{}z{}.png'.format(run,j,cid, x, y, z))
+pt.plot.plot_vdf(filename=bulkLocation+bulkname,cellids=[cid],box=[-VDFlim,VDFlim,-VDFlim,VDFlim],xz=1,axisunit=6,colormap='nipy_spectral',cbulk=True, reducer ='average',slicethick=None, outputdir=outputLocation, outputfile='test_vdf_xz_{}_{}.png'.format(run,j))
 ```
 
 </details>
 
-![test_vdf_xy_EGL_1000_11385_x-63710000 0y0 0z0 0](https://user-images.githubusercontent.com/85937369/184540166-8606c64c-b69e-4452-a44d-3f21150f974c.png)
-
+![test_vdf_xz_EGL_1000](https://user-images.githubusercontent.com/85937369/185062066-203258c5-c9d8-483a-8cc6-d43746b9c201.png)
 
 ## plot_vdf_profiles
 
