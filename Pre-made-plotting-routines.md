@@ -100,7 +100,7 @@ pt.plot.plot_threeslice(filename=bulkLocation+bulkname, var ='proton/vg_rho', co
 This routine plots slices or projections of a 3V velocity distribution function. Detailed instructions for [[plot_vdf]].
 
 <details>
-<summary>Example Code **(needs troubleshooting)**</summary>
+<summary>Example Code</summary>
 
 ```
 import pytools as pt
