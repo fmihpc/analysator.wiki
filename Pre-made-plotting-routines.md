@@ -142,7 +142,7 @@ This routine plots polar-cap views of ionosphere quantities (from 3D simulations
 
 These can stand on their own, like:
 ```
-pt.plot.plot_ionosphere(filedir="./", step=1023, run="EGI", outputdir="./ionosphereplot", var="ig_fac",vmin=-1-7,vmax=1e-7, lin=True, wmark="NE", viewdir=-1)
+pt.plot.plot_ionosphere(filedir="./", step=1023, run="EGI", outputdir="./ionosphereplot", var="ig_fac",vmin=-1e-7,vmax=1e-7, lin=True, wmark="NE", viewdir=-1)
 ```
 ![image](https://user-images.githubusercontent.com/6574739/185144314-97402d70-0f68-4e5d-9f6f-60417ac084dc.png)
 
