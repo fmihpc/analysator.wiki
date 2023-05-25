@@ -30,6 +30,17 @@ As of Sep. 2021, if installation fails on some ssh error on turso03, try the sam
 
 ## Configuring the connection
 
+### Update 25.05.2023: Configuring the path to the allas tools manually is no longer required, instead you can do
+
+```
+module load CSC/allas-cli-utils/1.0
+allas-conf -u <your CSC username>
+```
+and then enter your password, and select the correct project.
+
+### DEPRECATED:
+
+
 1) Add the following lines to your `~/.bashrc` file on Vorna (replace your CSC username in the last one):
 ```
 module load Python/3.7.2-GCCcore-8.2.0
