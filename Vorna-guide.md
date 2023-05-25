@@ -8,6 +8,16 @@ Replace <username> with your UH user name. With the 2 lines above you can then a
 
 # Moving files from Allas to Vorna
 
+## Update 25.05.2023: Configuring the path to the allas tools manually is no longer required, instead you can do
+
+```
+module load CSC/allas-cli-utils/1.0
+allas-conf -u <your CSC username>
+```
+and then enter your password, and select the correct project.
+
+### DEPRECATED:
+
 ## Installing the tools
 ```
 module load Python/3.7.2-GCCcore-8.2.0
@@ -29,17 +39,6 @@ export HTTPS_PROXY=http://www-cache.cs.helsinki.fi:3128
 As of Sep. 2021, if installation fails on some ssh error on turso03, try the same procedure through turso01. If you get a long stack of errors ending in a gcc failure, make sure to load both the `GCC` and `GCCcore` modules with the version matching the one of your Python module.
 
 ## Configuring the connection
-
-### Update 25.05.2023: Configuring the path to the allas tools manually is no longer required, instead you can do
-
-```
-module load CSC/allas-cli-utils/1.0
-allas-conf -u <your CSC username>
-```
-and then enter your password, and select the correct project.
-
-### DEPRECATED:
-
 
 1) Add the following lines to your `~/.bashrc` file on Vorna (replace your CSC username in the last one):
 ```
