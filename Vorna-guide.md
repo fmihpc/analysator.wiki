@@ -170,8 +170,10 @@ See https://wiki.helsinki.fi/display/it4sci/HPC+Environment+User+Guide#HPCEnviro
 Vorna latex installation has some remaining issues. Jonas has a functional texlive installation for this. Analysator/Matplotlib (probably!) works with latex with these environment settings:
 
 ```
-export PATH=/proj/jesuni/projappl/tex-basic/texlive/2020/bin/x86_64-linux:$PATH
+export PATH=/wrk-vakka/group/spacephysics/proj/appl/tex-basic/texlive/2023/bin/x86_64-linux:$PATH
 module load matplotlib
 ```
 
 You might need to add ```module load Perl``` before ```module load matplotlib``` for some cases(?).
+
+If you get errors such as `! LaTeX Error: File `underscore.sty' not found.`, send the error to Jonas so the missing package can be installed.
