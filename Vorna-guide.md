@@ -176,4 +176,4 @@ module load matplotlib
 
 You might need to add ```module load Perl``` before ```module load matplotlib``` for some cases(?).
 
-If you get errors such as `! LaTeX Error: File `underscore.sty' not found.`, send the error to Jonas so the missing package can be installed.
+If you get errors such as `! LaTeX Error: File \`underscore.sty' not found.`, send the error to Jonas so the missing package can be installed.
