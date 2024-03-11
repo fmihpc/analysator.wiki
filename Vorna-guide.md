@@ -16,9 +16,7 @@ allas-conf -u <your CSC username>
 ```
 and then enter your password, and select the correct project.
 
-### DEPRECATED:
-
-## Installing the tools
+## Installing the tools manually (should not be needed)
 ```
 module load Python/3.7.2-GCCcore-8.2.0
 mkdir /proj/$USER/.local
