@@ -1,16 +1,14 @@
 ```bash
 #!/bin/bash
-#SBATCH --time=0-2:25:00
-#SBATCH --job-name=vlsv_sidecar
+#SBATCH --time=0-1:00:00
+#SBATCH --job-name=analysator_example
 #SBATCH -M carrington
-##SBATCH --partition=medium
 # short medium long 1 3 7
 #SBATCH --nodes=1
 #SBATCH -c 1                  # CPU cores per task
 #SBATCH -n 1                  # number of tasks (4xnodes)
 #SBATCH --mem=400G # memory per node
-#SBATCH --exclusive
-#SBATCH --array=625-629
+#SBATCH --array=625-629 # this launches one job per array index (see $SLUMR_ARRAY_TASK_ID)
 
 # some diagnostic 
 hostname
