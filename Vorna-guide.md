@@ -6,6 +6,16 @@ Host turso.cs.helsinki.fi
 ```
 Replace <username> with your UH user name. With the 2 lines above you can then access turso directly from your computer.
 
+# pip-installing a package *not* in your home
+This is for new users without a /proj folder – replace the `/wrk-vakka/users` paths with `/proj` if you like.
+```
+module load Python/3.7.2-GCCcore-8.2.0 # or thew version you want/need
+mkdir /wrk-vakka/users/$USER/.local
+export PYTHONUSERBASE=/wrk-vakka/users/$USER/.local
+export PYTHONPATH=$PYTHONPATH:/wrk-vakka/users/$USER/.local
+pip3 install <your package> --cache-dir /proj/$USER/.cache --user
+```
+
 # Moving files from Allas to Vorna
 
 ## Update 25.05.2023: Configuring the path to the allas tools manually is no longer required, instead you can do
