@@ -13,7 +13,7 @@ module load Python/3.7.2-GCCcore-8.2.0 # or thew version you want/need
 mkdir /wrk-vakka/users/$USER/.local
 export PYTHONUSERBASE=/wrk-vakka/users/$USER/.local
 export PYTHONPATH=$PYTHONPATH:/wrk-vakka/users/$USER/.local
-pip3 install <your package> --cache-dir /proj/$USER/.cache --user
+pip3 install <your package> --cache-dir /wrk-vakka/users/$USER/.cache --user
 ```
 
 # Moving files from Allas to Vorna
