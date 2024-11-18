@@ -9,7 +9,7 @@ Replace <username> with your UH user name. With the 2 lines above you can then a
 # pip-installing a package *not* in your home
 This is for new users without a /proj folder – replace the `/wrk-vakka/users` paths with `/proj` if you like.
 ```
-module load Python/3.7.2-GCCcore-8.2.0 # or thew version you want/need
+module load Python/3.7.2-GCCcore-8.2.0 # or the version you want/need
 mkdir /wrk-vakka/users/$USER/.local
 export PYTHONUSERBASE=/wrk-vakka/users/$USER/.local
 export PYTHONPATH=$PYTHONPATH:/wrk-vakka/users/$USER/.local
