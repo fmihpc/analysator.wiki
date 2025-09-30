@@ -12,18 +12,19 @@ This method is recommended, but requires activating your PGP key and linking it 
     cd $HOME
     git clone git@github.com:fmihpc/analysator.git
 
-On certain computers, the directory this is done in needs to be different (e.g. [[Vorna guide]])
+# Installation
 
-# Install dependencies
+Analysator requires Python 3.7+.
 
-Analysator should work mostly equally well on both Python 2.7 and Python 3.x.
+Analysator requires a selection of python libraries, namely matplotlib and numpy. Analysator handles its own dependencies via `pip`. In your environment of choice (system/user environment or a virtual environment), run
+    `pip install --editable <path_to_analysator>`
 
-Analysator only requires a small selection of python libraries, namely matplotlib and numpy. On modern systems, these should be pre-installed. Some legacy sections of Analysator also use MayaVi2 but those are no longer updated or supported. If necessary, matplotlib and numpy can be installed either with 
-    `sudo apt-get install -y python-matplotlib python-numpy ipython`
-(if superuser rights are available) or, preferably, with `pip`, e.g.:
-    `pip3.7 install matplotlib==3.3.0 --cache-dir /proj/$USER/.cache --user`
-    `pip3.7 install numpy --cache-dir /proj/$USER/.cache --user`
-where the pip binary in use depends on your python version.
+## Optional dependencies
+
+vtk and a specific version of vtk are required for some functionalities.
+    `pip install --editable <path_to_analysator>[all]` or
+    `pip install --editable <path_to_analysator>[bvtk]`
+will install the optional dependencies (bvtk specifically requires a pinned version of `vtk`)
 
 iPython is recommended for debugging and ease of use. This is often already available, but can also be installed manually if necessary.
     `sudo apt-get install -y ipython`
@@ -38,11 +39,6 @@ On systems without an x-windowing system such as compute nodes on a cluster (or 
 
 If necessary, the matplotlib frontend can be declared manually with, for example, `export PTBACKEND=Qt5Agg`
 
-# Set pythonpath
-
-    echo "export PYTHONPATH=$PYTHONPATH:$HOME/analysator" >> ~/.bashrc
-    export PYTHONPATH=$PYTHONPATH:$HOME/analysator
-
 # (Optional) Set image output directory
 
 The default directory for image file output for some Analysator plotting tools is `$HOME/Plots`. This setting can be altered by setting the system variable `export PTOUTPUTDIR=/target/directory/`. This is required on e.g. Vorna and if using compute nodes which do not have access to the user home directory.
@@ -50,7 +46,7 @@ The default directory for image file output for some Analysator plotting tools i
 # Test the installation
 
     ipython
-    import pytools as pt
+    import analysator as pt
 
 ## Sample output of the test
 
@@ -64,7 +60,7 @@ The default directory for image file output for some Analysator plotting tools i
     help      -> Python's own help system.
     object?   -> Details about 'object', use 'object??' for extra details.
     
-    In [1]: import pytools as pt
+    In [1]: import analysator as pt
     Using LaTeX formatting
     Using matplotlib version 2.1.1
     
