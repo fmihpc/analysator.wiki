@@ -28,6 +28,8 @@ where the pip binary in use depends on your python version.
 iPython is recommended for debugging and ease of use. This is often already available, but can also be installed manually if necessary.
     `sudo apt-get install -y ipython`
 
+Note that if you are using a virtual environment, make sure to have `ipython` installed _in your environment_. In some cases, system python and its incompatible `ipython` can become fallbacks, leading to a matplotlib error.
+
 A TeX Live installation (or similar) is recommended for formatting of plotting text. If one is not available on the target system, output can be forced to use TeX-like markup supported directly by matplotlib. This is achieved by setting the system variable `export PTNOLATEX=1` and to make the setting permanent `echo "export PTNOLATEX=1" >> ~/.bashrc`
 
 # (Optional) deactivate X-windowing
