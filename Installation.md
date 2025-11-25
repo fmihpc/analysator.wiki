@@ -61,8 +61,6 @@ The default directory for image file output for some Analysator plotting tools i
     object?   -> Details about 'object', use 'object??' for extra details.
     
     In [1]: import analysator as pt
-    Using LaTeX formatting
-    Using matplotlib version 2.1.1
     
     In [2]:
 
