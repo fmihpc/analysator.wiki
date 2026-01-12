@@ -19,7 +19,7 @@ As an example, this script sets up an array job that launches about two hundred 
 #!/bin/bash -l
 #SBATCH -t 2:0:0
 #SBATCH -J visit_script
-#SBATCH -M carrington
+#SBATCH --constraint='carrington|ukko'
 #SBATCH --nodes 1
 #SBATCH --ntasks 64
 #SBATCH --ntasks-per-node 64
