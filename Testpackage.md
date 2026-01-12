@@ -1,10 +1,10 @@
 
 ## Usage steps
  * Make a python venv. 
-    - There exists a script. `testpackage/create_env.py` which can be used to make one, this also installs an editable analysator installation by default 
+    - Automated script `testpackage/create_env.py` can be used to make one, this also installs an editable analysator installation by default.
     - This additionally creates a batch script that can be sourced if the module system is used. Note that this will use the **SAME** python version that was used to call the script.
- * Install analysator to the venv and activate it
- * Run the testpackage by running `python testpackage/testpackage_commons.py [jobcount] [jobindex] [funcs]` 
+ * Install analysator to the venv and activate it.
+ * Run the testpackage by running `python testpackage/testpackage_commons.py [jobcount] [jobindex] [funcs]`.
      - For sbatch jobs see the the `testpackage/run_testpackage_*.sh` scripts for a starting point.
 
 The testpackage can be made embarrassingly parallel by with setting the number of parallel jobs with `jobcount` and then giving each job its own `jobindex` to use.
