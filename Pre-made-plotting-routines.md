@@ -13,7 +13,7 @@ This is the basic 2-dimensional data plotting routine. Detailed instructions for
 <summary>Example Code </summary>
 
 ```
-import pytools as pt
+import analysator as pt
 
 # Defining source and output file locations
 run = 'BCH'
@@ -43,7 +43,7 @@ This is an extension of plot_colormap, used to plot two-dimensional slices of 3D
 <summary>Example Code</summary>
 
 ```
-import pytools as pt
+import analysator as pt
 
 # Defining source and output file locations
 run = 'EGL'
@@ -75,7 +75,7 @@ pt.plot.plot_colormap3dslice(filename=bulkLocation+bulkname,var='proton/vg_rho',
 <summary>Example Code</summary>
 
 ```
-import pytools as pt
+import analysator as pt
 
 # Defining source and output file locations
 run = 'EGL'
@@ -103,7 +103,7 @@ This routine plots slices or projections of a 3V velocity distribution function.
 <summary>Example Code</summary>
 
 ```
-import pytools as pt
+import analysator as pt
 
 # Defining source and output file locations
 run = 'EGL'
@@ -112,7 +112,7 @@ bulk = 'bulk1.egl'
 bulkLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/bulk/'.format(dim, run)
 fluxLocation = '/wrk/group/spacephysics/vlasiator/{}/{}/flux/'.format(dim, run)
 outputLocation = './'
-f=pt.vlsvfile.VlsvReader(bulkLocation+bulkname)
+
 
 #find simulation cell near specified x,y,z coordinates
 R_EARTH = 6.371e6
@@ -120,12 +120,14 @@ x = -10
 y = 0
 z = 0
 VDFlim = 2e6
-cidrequest = f.get_cellid([x*R_EARTH, y*R_EARTH, z*R_EARTH])
-cid = plot_vdf.getNearestCellWithVspace(f, cidrequest)
+
 j = 1000
 bulkname = '{}.{}.vlsv'.format(bulk,str(j).zfill(7))       # Bulk file name
+f=pt.vlsvfile.VlsvReader(bulkLocation+bulkname)
 
-pt.plot.plot_vdf(filename=bulkLocation+bulkname,cellids=[cid],box=[-VDFlim,VDFlim,-VDFlim,VDFlim],xz=1,axisunit=6,colormap='nipy_spectral',cbulk=True, reducer ='average',slicethick=None, outputdir=outputLocation, outputfile='test_vdf_xz_{}_{}.png'.format(run,j))
+cid = f.get_cellid_with_vdf([x*R_EARTH, y*R_EARTH, z*R_EARTH])
+
+pt.plot.plot_vdf(filename=bulkLocation+bulkname,cellids=[cid],box=[-VDFlim,VDFlim,-VDFlim,VDFlim],xz=1,axisunit=6,colormap='nipy_spectral',cbulk=True, reducer ='integrate',slicethick=None, outputdir=outputLocation, outputfile='test_vdf_xz_{}_{}.png'.format(run,j))
 ```
 
 </details>
