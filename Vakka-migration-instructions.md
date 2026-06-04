@@ -8,7 +8,7 @@ The old Vakka filesystem, accessed as `/wrk-vakka` on the UH Turso cluster, will
 
 On the new Vakka2 filesystem, there are no longer restrictions about not putting a lot of data in your home directory. Thus, your work directory on the old Vakka should be copied to your home directory, e.g. under a subdirectory called `wrk` (so `/turso/home/$USER/wrk/`). If you wish to copy your data manually with your tool of choice, feel free to do so, but if not here is a simple guide for doing it with the rclone tool:
 
-## (Optional) Step 1:
+## (WIP, skip this step for the time being) (Optional) Step 1:
 
 From a turso login node, connect to Hile by running
 
