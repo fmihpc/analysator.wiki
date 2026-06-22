@@ -39,13 +39,19 @@ If the command complains that the directory does not exist, or you don't see any
 
 ## Step 3:
 
-To check the amount of data and number of files that would be transferred from the old Vakka to the new one, run
+First create the target directory if it doesn't already exist:
+
+```
+mkdir /turso/home/$USER/wrk
+```
+
+Then, to check the amount of data and number of files that would be transferred from the old Vakka to the new one, run
 
 ```
 rclone copy /wrk-vakka/users/$USER/ /turso/home/$USER/wrk/ -P --checkers 16 --transfers 16 --dry-run
 ```
 
-This uses the `rclone` tool to copy everything from the first directory to the second (in this case, from your old Vakka work directory to a `wrk` directory under your home directory on the new filesystem). `-P` enables showing the transfer progress, this is how you see the amount of data and number of files that would be copied. `--checkers` and `--transfers` specify the number of processes used for checking and transferring files, respectively. If you did not connect to Hile but are running this from the Turso login node, you may need to use a smaller number like 4 instead of 16 for both. Finally, `--dry-run` specifies that no files should actually be transferred.
+This uses the `rclone` tool to test what would happen if you copied everything from the first directory to the second (in this case, from your old Vakka work directory to a `wrk` directory under your home directory on the new filesystem). `-P` enables showing the transfer progress, this is how you see the amount of data and number of files that would be copied. `--checkers` and `--transfers` specify the number of processes used for checking and transferring files, respectively. If you did not connect to Hile but are running this from the Turso login node, you may need to use a smaller number like 4 instead of 16 for both. Finally, `--dry-run` specifies that no files should actually be transferred.
 
 If this dry run shows that you have a large number of individual files (tens of thousands) or a large amount of data (100s of GB or more), consider cleaning up your work directory or zipping up small files.
 
