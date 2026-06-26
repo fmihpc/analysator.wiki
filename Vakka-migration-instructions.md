@@ -10,10 +10,11 @@ On the new Vakka2 filesystem, there are no longer restrictions about not putting
 
 ## Step 1:
 
-From a turso login node, connect to Hile by running
+From a turso login node, connect to Hile and open an interactive session on a compute node by running
 
 ```
 ssh hile.cs.helsinki.fi
+srun -C c -c 64 --mem=64G --pty bash
 ```
 
 Then run
