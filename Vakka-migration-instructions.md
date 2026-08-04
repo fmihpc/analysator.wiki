@@ -26,7 +26,7 @@ module load rclone
 
 to get access to the rclone tool.
 
-The Hile login node is more powerful than the turso login nodes, so it's recommended to do the transfer from there.
+The Hile nodes are more powerful than the turso login nodes, so it's recommended to do the transfer from there.
 
 ## Step 2:
 
