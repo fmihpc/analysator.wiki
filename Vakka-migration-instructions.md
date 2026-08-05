@@ -6,7 +6,7 @@ The old Vakka filesystem, accessed as `/wrk-vakka` on the UH Turso cluster, will
 
 **You should do this if you have any data that you want to keep under `/wrk-vakka/users/$USER/` on Turso**
 
-On the new Vakka2 filesystem, there are no longer restrictions about not putting a lot of data in your home directory. Thus, your work directory on the old Vakka should be copied to your home directory, e.g. under a subdirectory called `wrk` (so `/turso/home/$USER/wrk/`). If you wish to copy your data manually with your tool of choice, feel free to do so, but if not here is a simple guide for doing it with the rclone tool:
+On the new Vakka2 filesystem, there are no longer restrictions about not putting a lot of data in your home directory. Thus, your work directory on the old Vakka should be copied to your home directory, e.g. under a subdirectory called `wrk` (so `/turso/home/$USER/wrk/`). This is also where you should put your working data in the future (unless using a separate group directory). Please do not put any new data under `/wrk-vakka` after you have completed the migration. If you wish to copy your data manually with your tool of choice, feel free to do so, but if not here is a simple guide for doing it with the rclone tool:
 
 ## Step 1:
 
