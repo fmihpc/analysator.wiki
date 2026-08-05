@@ -17,6 +17,8 @@ ssh hile.cs.helsinki.fi
 srun -C c -c 64 --mem=64G --pty bash
 ```
 
+This may queue for a while if a lot of other people are using the compute nodes at the same time. If you don't get a node within a few minutes, try again later.
+
 Then run
 
 ```
@@ -60,4 +62,4 @@ If this dry run shows that you have a large number of individual files (tens of 
 
 To actually transfer the files, run the command from step 3 but without the `--dry-run` flag. If you have a large amount of data, this may take a while (several hours). If you wish, you can cancel the transfer at any point and continue it later by running the command again.
 
-Once the transfer completes and does not show any remaining errors, you are done.
+Once the transfer completes and does not show any remaining errors, you are done. **But remember to exit out of the compute node by running `exit` or pressing CTRL+D**
