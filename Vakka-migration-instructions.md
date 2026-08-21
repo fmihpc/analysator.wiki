@@ -1,3 +1,7 @@
+# Update (August 21, 2026)
+
+The old vakka filesystem will be set to read-only on September 15, 2026.
+
 # General information about the data migration (June 2026)
 
 The old Vakka filesystem, accessed as `/wrk-vakka` on the UH Turso cluster, will be decommissioned later this year. The plan is to wipe the hard drives of the filesystem and use them to expand the newer Vakka2 filesystem (accessed as `/turso`). Some of the data on the old filesystem has already been migrated, for instance everyone's home directories (which can now be found under `/turso/home/$USER/`). However, work directories (`/wrk-vakka/users/$USER/`) have not been migrated, and it is unclear if IT will do that at any point. Thus, the safest course of action at this point is to migrate your data yourself.
