@@ -1,3 +1,41 @@
+# UH (Turso) express installation
+
+Here a quick, full install for UH Turso cluster using virtual environments and some recommended modules. Installs to user home.
+
+```
+module load Python/3.10.4-GCCcore-11.3.0
+mkdir ~/venvs
+python -m venv ~/venvs/python3.10.4
+```
+
+Create a file `~/pyvenv.sh` in your file with the following content:
+```
+module purge
+export PATH=/turso/group/spacephysics/applications/tex-basic/texlive/2023/bin/x86_64-linux:$PATH
+module load Python/3.10.4-GCCcore-11.3.0
+module load ImageMagick/7.1.0-37-GCCcore-11.3.0
+module load libglvnd/1.4.0-GCCcore-11.3.0
+#module list
+source ~/venvs/python3.10.4/bin/activate
+export PTNONINTERACTIVE=1
+```
+
+Then, run these to clone and install analysator to your fresh virtual environment:
+```
+source ~/pyvenv.sh
+git clone https://github.com/fmihpc/analysator.git ~/analysator
+pip install --editable ~/analysator
+```
+Done!
+
+## Usage
+Run the following command on your command line or add to your sbatch job scripts to activate the environment:
+```
+source ~/pyvenv.sh
+```
+
+
+
 # Get Analysator
 
 ## HTTPS method
