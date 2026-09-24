@@ -1,3 +1,7 @@
+# Update (September 24, 2026)
+
+Turso login nodes will be switched to the new turso side on September 28, 2026.
+
 # Update (August 21, 2026)
 
 The old vakka filesystem will be set to read-only on September 15, 2026.
